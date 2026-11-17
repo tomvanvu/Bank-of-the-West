@@ -1,0 +1,712 @@
+@import "tailwindcss";
+
+/*
+ * Theme tokens — dark portfolio palette (Manrope, oklch neutrals, blue primary).
+ * Mapped into Tailwind via @theme inline so utilities like bg-primary,
+ * text-muted-foreground and border-input resolve to these variables.
+ */
+@theme inline {
+  --font-sans: "Manrope", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-secondary: var(--secondary);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 104px;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+    margin: 0;
+  }
+  a {
+    text-decoration: none;
+  }
+  button,
+  a,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+/* ---------- Site, case-study and ABX diagram styles ---------- */
+:root {
+  --background: oklch(14.5% .002 270);
+  --foreground: oklch(97% .002 270);
+  --card: oklch(19.5% .002 270);
+  --secondary: oklch(22.5% .002 270);
+  --primary: oklch(80% .107 248);
+  --primary-foreground: oklch(16% .03 250);
+  --accent: oklch(28% .002 270);
+  --muted-foreground: oklch(67% .005 270);
+  --border: oklch(30% .004 270);
+  --success: oklch(80% .083 248);
+  --award: oklch(82% .12 83);
+  --hero-wash: linear-gradient(90deg, var(--background) 0%, var(--background) 34%, transparent 72%), linear-gradient(0deg, var(--background) 0%, transparent 32%);
+  --image-wash: linear-gradient(0deg, oklch(10% 0 0/.95), oklch(10% 0 0/.72) 52%, transparent 92%);
+  --header-surface: oklch(14.5% .002 270/.94);
+  --diagram-background: #000;
+  --diagram-foreground: #fff;
+}
+.site-wrap {
+  width: min(1280px,100% - 112px);
+  margin-inline: auto;
+}
+.site-header {
+  z-index: 30;
+  background: var(--header-surface);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  height: 88px;
+  position: sticky;
+  top: 0;
+}
+@supports (color:color-mix(in lab, red, red)) {
+  .site-header {
+    border-bottom: 1px solid color-mix(in oklab,var(--border) 55%,transparent);
+  }
+}
+.brand-mark {
+  letter-spacing: 0;
+  font-size: 23px;
+  font-weight: 800;
+}
+.brand-mark span {
+  color: var(--primary);
+}
+.nav-link {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 600;
+  transition: color .2s;
+}
+.nav-link:hover {
+  color: var(--foreground);
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+}
+.eyebrow:before {
+  content: "";
+  background: var(--primary);
+  flex: none;
+  width: 19px;
+  height: 2px;
+}
+.section-copy {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.metrics {
+  grid-template-columns: repeat(4,1fr);
+  padding: 37px 0 42px;
+  display: grid;
+}
+.metric {
+  border-left: 1px solid var(--border);
+  padding-left: 30px;
+}
+.metric:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.metric-value {
+  color: var(--primary);
+  font-size: 45px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.metric-value span {
+  color: var(--primary);
+}
+.metric-label {
+  margin-top: 12px;
+  font-size: 12px;
+}
+a:focus-visible,summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+.footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  padding: 25px 0;
+  font-size: 11px;
+}
+.footer a {
+  align-items: center;
+  min-height: 44px;
+  display: inline-flex;
+}
+.case-cover {
+  object-fit: cover;
+  border-radius: 6px;
+  width: 100%;
+  height: 430px;
+}
+.case-prose h2 {
+  margin-bottom: 15px;
+  font-size: 25px;
+  font-weight: 650;
+}
+.case-prose p {
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.9;
+}
+@media (width<=900px) {
+  .site-wrap {
+    width: calc(100% - 56px);
+  }
+  .metric-value {
+    font-size: 36px;
+  }
+  .metric {
+    padding-left: 20px;
+  }
+}
+@media (width<=600px) {
+  .site-wrap {
+    width: calc(100% - 40px);
+  }
+  .site-header {
+    height: 76px;
+  }
+  .eyebrow {
+    letter-spacing: 1.4px;
+    font-size: 9px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2,1fr);
+    gap: 30px 0;
+  }
+  .metric:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .metric-value {
+    font-size: 40px;
+  }
+  .case-cover {
+    height: 260px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,:before,:after {
+    transition: none!important;
+    animation: none!important;
+  }
+}
+.abx-diagram {
+  background: var(--diagram-background);
+  color: var(--diagram-foreground);
+  border-block: 1px solid var(--border);
+  margin-block: 12px 32px;
+  padding: 40px 28px;
+}
+.abx-kicker {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+}
+.abx-title {
+  text-wrap: balance;
+  max-width: 950px;
+  margin: 16px 0 36px;
+  font-size: 32px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.abx-stages {
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 64px;
+  display: grid;
+}
+.abx-stage {
+  min-width: 0;
+  position: relative;
+}
+.abx-stage-body {
+  border: 1px solid var(--diagram-foreground);
+  border-radius: 6px;
+  height: 100%;
+  min-height: 335px;
+  padding: 18px 14px;
+}
+.abx-stage h3 {
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 750;
+}
+.abx-stage h3 span {
+  margin-right: 3px;
+}
+.abx-icon {
+  stroke-width: 1.5px;
+  width: 26px;
+  height: 26px;
+  margin: 22px 0 18px;
+}
+.abx-stage ul {
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  display: grid;
+}
+.abx-emphasis {
+  margin-top: 20px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.abx-stage:nth-child(3) .abx-emphasis {
+  margin-top: 0;
+}
+.abx-platform {
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.abx-providers {
+  margin-top: 14px;
+  font-size: 10px;
+  line-height: 1.45;
+  display: grid;
+}
+.abx-providers li {
+  gap: 2px;
+  display: grid;
+}
+.abx-providers li+li {
+  margin-top: 9px;
+}
+.abx-provider-name {
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-weight: 700;
+}
+.abx-provider-arrow {
+  stroke-width: 1.75px;
+  width: 14px;
+  height: 14px;
+  margin: 5px 0;
+}
+.abx-stage:nth-child(3) ul {
+  margin-top: 18px;
+}
+.abx-caption {
+  margin-top: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.abx-connector {
+  flex-direction: column;
+  align-items: center;
+  width: 58px;
+  display: flex;
+  position: absolute;
+  top: 40%;
+  left: calc(100% + 3px);
+}
+.abx-connector svg {
+  width: 26px;
+}
+.abx-connector span {
+  background: var(--diagram-background);
+  text-align: center;
+  text-transform: uppercase;
+  width: 62px;
+  padding: 4px 1px;
+  font-size: 9px;
+  line-height: 1.5;
+  position: absolute;
+  top: 32px;
+}
+.abx-arrow-down {
+  display: none;
+}
+.abx-feedback {
+  border-bottom: 1px dashed var(--diagram-foreground);
+  border-inline: 1px dashed var(--diagram-foreground);
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin: 30px 16px 0;
+  padding: 18px 10px;
+  display: flex;
+}
+.abx-feedback svg {
+  flex-shrink: 0;
+  width: 24px;
+}
+.abx-feedback p:first-child {
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 750;
+}
+.abx-feedback p+p {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.abx-impact {
+  border-top: 1px solid var(--diagram-foreground);
+  margin-top: 34px;
+  padding-top: 26px;
+}
+.abx-impact h3 {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 750;
+}
+.abx-impact dl {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 18px;
+  margin-top: 20px;
+  display: grid;
+}
+.abx-impact dl>div+div {
+  border-left: 1px solid var(--diagram-foreground);
+  padding-left: 18px;
+}
+.abx-impact dt {
+  white-space: nowrap;
+  font-size: 34px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.abx-impact dd {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.abx-cycle-before {
+  font-size: 21px;
+  font-weight: 500;
+}
+.abx-unit {
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.abx-role-lens {
+  margin-bottom: 26px;
+}
+.abx-role-heading,.abx-cycle-heading {
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+.abx-role-heading svg,.abx-cycle-heading svg {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+.abx-role-heading h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.abx-role-premise {
+  max-width: 850px;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.abx-role-options {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  display: flex;
+}
+.abx-role-button {
+  color: var(--diagram-foreground);
+  background: var(--diagram-background);
+  border-color: var(--diagram-foreground);
+  min-height: 44px;
+}
+.abx-role-button:hover,.abx-role-button[aria-pressed=true] {
+  background: var(--diagram-foreground);
+  color: var(--diagram-background);
+}
+.abx-role-button:focus-visible {
+  outline: 2px solid var(--diagram-foreground);
+  outline-offset: 4px;
+}
+.abx-role-context {
+  border-left: 2px solid var(--diagram-foreground);
+  min-height: 100px;
+  margin-top: 18px;
+  padding-left: 16px;
+}
+.abx-role-context p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.abx-role-context p:first-child {
+  font-size: 15px;
+  font-weight: 700;
+}
+.abx-role-note {
+  max-width: 850px;
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.abx-learning-cycle {
+  border-block: 1px solid var(--diagram-foreground);
+  margin-bottom: 28px;
+  padding: 22px 0;
+}
+.abx-cycle-heading h3 {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.abx-learning-cycle ol {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  display: flex;
+}
+.abx-learning-cycle li {
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 650;
+  display: flex;
+}
+.abx-learning-cycle li svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+.abx-learning-cycle>p {
+  max-width: 850px;
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.abx-role-phase {
+  border-top: 1px dashed var(--diagram-foreground);
+  margin-top: 22px;
+  padding-top: 16px;
+}
+.abx-phase-kicker {
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 700;
+}
+.abx-role-phase h4 {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+.abx-role-phase>p:not(.abx-phase-kicker) {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.abx-role-signal strong {
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-size: 9px;
+  display: block;
+}
+@media (width<=1100px) {
+  .abx-stages {
+    grid-template-columns: 1fr;
+    gap: 62px;
+  }
+  .abx-stage-body {
+    min-height: 0;
+    padding: 24px;
+  }
+  .abx-stage h3 {
+    font-size: 15px;
+  }
+  .abx-icon {
+    margin: 16px 0;
+  }
+  .abx-stage ul {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .abx-emphasis {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+  .abx-platform {
+    font-size: 12px;
+  }
+  .abx-providers {
+    margin-top: 16px;
+    font-size: 12px;
+  }
+  .abx-providers li+li {
+    margin-top: 11px;
+  }
+  .abx-provider-arrow {
+    width: 18px;
+    height: 18px;
+  }
+  .abx-connector {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 52px;
+    top: calc(100% + 5px);
+    left: 0;
+  }
+  .abx-arrow-right {
+    display: none;
+  }
+  .abx-arrow-down {
+    display: block;
+  }
+  .abx-connector span {
+    width: auto;
+    font-size: 10px;
+    position: static;
+  }
+}
+@media (width<=600px) {
+  .abx-diagram {
+    padding: 30px 16px;
+  }
+  .abx-title {
+    font-size: 25px;
+  }
+  .abx-role-options {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+  .abx-role-context {
+    min-height: 130px;
+  }
+  .abx-learning-cycle ol {
+    gap: 10px;
+    display: grid;
+  }
+  .abx-learning-cycle li {
+    justify-content: space-between;
+  }
+  .abx-learning-cycle li:not(:last-child) svg {
+    transform: rotate(90deg);
+  }
+  .abx-impact dl {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 24px 14px;
+  }
+  .abx-impact dl>div+div {
+    border: 0;
+    padding-left: 0;
+  }
+  .abx-impact dt {
+    font-size: 28px;
+  }
+  .abx-cycle-before {
+    font-size: 16px;
+  }
+  .abx-unit {
+    margin-top: 5px;
+    font-size: 10px;
+    display: block;
+  }
+  .abx-feedback {
+    gap: 8px;
+    margin-inline: 0;
+  }
+  .abx-feedback p:first-child {
+    font-size: 11px;
+  }
+}
+.atmel-band {
+  border-top: 1px solid var(--border);
+  padding-block: 42px;
+}
+.atmel-band>h2 {
+  max-width: 950px;
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.atmel-band>.eyebrow+h2 {
+  margin-top: 18px;
+}
+.atmel-band>p:not(.eyebrow) {
+  max-width: 960px;
+  color: var(--muted-foreground);
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.atmel-band h3 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.atmel-band a.inline-flex {
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
+  height: auto;
+  min-height: 36px;
+}
+@media (width<=700px) {
+  .atmel-band>h2 {
+    font-size: 24px;
+  }
+}
+.abx-stage h3 span {
+  color: var(--primary);
+}
+.abx-stage h3 span {
+  vertical-align: -.08em;
+  margin-right: 6px;
+  font-size: 1.35em;
+  display: inline-block;
+}
+.abx-stage h3,.abx-icon {
+  color: var(--primary);
+}
+.abx-impact h3,.abx-impact dt,.abx-diagram .abx-cycle-heading h3,.abx-diagram .abx-cycle-heading svg,.abx-diagram .abx-role-heading h3,.abx-diagram .abx-role-heading svg,.abx-diagram .abx-emphasis,.abx-diagram .abx-provider-name,.abx-diagram .abx-provider-arrow,.abx-diagram .abx-role-phase h4,.abx-diagram .abx-feedback p:first-child,.abx-diagram .abx-feedback svg,.abx-diagram .abx-connector svg,.abx-diagram .abx-connector span,.abx-diagram .abx-learning-cycle li span,.abx-diagram .abx-learning-cycle li svg {
+  color: var(--primary);
+}
