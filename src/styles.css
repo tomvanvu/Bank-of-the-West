@@ -822,8 +822,8 @@ a:focus-visible,summary:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 .committee-canvas {
-  /* Width at which the 3:2 graphic fits the viewer both horizontally and vertically. */
-  --committee-fit: min(100%, (100dvh - 106px) * 1.5);
+  /* 100% = graphic fills the viewer width (capped at its native 1536px); scroll down to read. */
+  --committee-fit: min(100%, 1536px);
   flex: 1;
   overflow: auto;
   padding: 24px;
@@ -843,9 +843,6 @@ a:focus-visible,summary:focus-visible {
 @media (width<=600px) {
   .committee-title {
     font-size: 25px;
-  }
-  .committee-canvas {
-    --committee-fit: min(100%, (100dvh - 82px) * 1.5);
   }
   .committee-toolbar {
     padding: 8px 12px;

@@ -21,7 +21,14 @@ import { cn } from "@/lib/utils";
 
 /** Design canvas — every coordinate below is on this 1536 × 1024 grid. */
 export const GRAPHIC_WIDTH = 1536;
-export const GRAPHIC_HEIGHT = 1024;
+export const GRAPHIC_HEIGHT = 2016;
+
+/* Layout grid */
+const M = 56; // outer margin
+const R = GRAPHIC_WIDTH - M; // right edge of content
+const RC = 1052; // left edge of the right-hand panels
+const V = { x: 540, y: 612 }; // Venn origin (centre of the decision-maker circle)
+const J = { top: 1750, height: 166, start: 286, step: 228, tip: 44 }; // journey band
 
 /*
  * Dark palette derived from the site's oklch tokens (src/styles.css):
@@ -58,8 +65,6 @@ const triggerIcons: LucideIcon[] = [
 ];
 
 const journeyColors = ["#1a3f66", "#145080", "#005451", "#4d397c", "#3b296b"];
-const journeyStarts = [205, 452, 694, 930, 1180];
-const journeyEnd = 1452;
 
 type IconBadgeProps = { cx: number; cy: number; r?: number; fill: string; Icon: LucideIcon };
 
@@ -176,57 +181,267 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
       <rect width={GRAPHIC_WIDTH} height={GRAPHIC_HEIGHT} fill={canvas} />
 
       {/* ---------- Header ---------- */}
-      <text x={24} y={58} fontSize={52} fontWeight={800} fill={ink} letterSpacing={-1}>
+      <text x={M} y={100} fontSize={64} fontWeight={800} fill={ink} letterSpacing={-1.5}>
         {data.title}
       </text>
-      <text x={28} y={88} fontSize={23} fontWeight={500} fill={body}>
+      <text x={M + 2} y={150} fontSize={27} fontWeight={500} fill={body}>
         {data.subtitle}
       </text>
-      <text x={28} y={114} fontSize={14.5} fontWeight={600} fill={body}>
+      <text x={M + 2} y={192} fontSize={16.5} fontWeight={650} fill={body}>
         {data.scope}
       </text>
-      <Lines x={28} y={138} lines={data.intro} gap={20} fontSize={15} fill={body} textAnchor="start" />
+      <text x={M + 2} y={220} fontSize={16.5} fill={muted}>
+        {data.intro.join(" ")}
+      </text>
 
-      <text x={1122} y={25} fontSize={11} fontWeight={600} fill={muted} letterSpacing={1.6}>
+      <text x={R} y={78} textAnchor="end" fontSize={12} fontWeight={650} fill={muted} letterSpacing={2}>
         {data.breadcrumb.map((item) => item.toUpperCase()).join("   /   ")}
       </text>
-      <rect x={1122} y={42} width={52} height={3} rx={1.5} fill={`url(#${id("teal")})`} />
-      <Lines x={1275} y={55} lines={data.promise} gap={22} fontSize={17} fill={body} textAnchor="start" />
+      <rect x={R - 56} y={98} width={56} height={3} rx={1.5} fill={`url(#${id("teal")})`} />
+      <Lines x={R} y={136} lines={data.promise} gap={27} fontSize={19} fill={body} textAnchor="end" />
 
-      {/* ---------- Left: role lenses ---------- */}
-      <rect x={24} y={184} width={403} height={632} rx={8} fill={panel} />
-      <text x={40} y={220} fontSize={22} fontWeight={800} fill={ink}>
+      <line x1={M} x2={R} y1={256} y2={256} stroke={hairline} />
+
+      {/* ---------- Venn diagram ---------- */}
+      <g transform={`translate(${V.x} ${V.y})`}>
+        <circle cx={0} cy={0} r={295} fill={`url(#${id("dm")})`} stroke={role["decision-maker"].solid} strokeOpacity={0.75} strokeWidth={1.5} />
+        <circle cx={-140} cy={265} r={255} fill={`url(#${id("inf")})`} stroke={role.influencer.solid} strokeOpacity={0.75} strokeWidth={1.5} />
+        <circle cx={140} cy={265} r={255} fill={`url(#${id("ch")})`} stroke={role.champion.solid} strokeOpacity={0.75} strokeWidth={1.5} />
+
+        {/* Decision maker */}
+        <IconBadge cx={0} cy={-228} r={34} fill={role["decision-maker"].solid} Icon={User} />
+        <text x={0} y={-160} textAnchor="middle" fontSize={32} fontWeight={800} fill={ink}>
+          Decision Maker
+        </text>
+        <text x={0} y={-129} textAnchor="middle" fontSize={18} fontWeight={650} fill={role["decision-maker"].text}>
+          {withSeparators("Approves | Funds | Commits")}
+        </text>
+        <text x={0} y={-86} textAnchor="middle" fontSize={16} fill={body}>
+          {withSeparators("CFO | Treasurer | VP Finance | Business Owner")}
+        </text>
+        <line x1={-52} x2={52} y1={-66} y2={-66} stroke={primary} strokeOpacity={0.6} strokeWidth={1.2} />
+        <Lines
+          x={0}
+          y={-38}
+          lines={["Investment criteria | Risk tolerance", "Strategic fit | Final approval"]}
+          gap={26}
+          fontSize={16}
+          fill={body}
+        />
+
+        {/* Overlaps */}
+        <text x={-150} y={72} textAnchor="middle" fontSize={18} fontWeight={800} fill={ink} letterSpacing={0.5}>
+          VALUE + RISK
+        </text>
+        <Lines x={-150} y={100} lines={["Evaluates", "the case"]} gap={23} fontSize={15.5} fill={body} />
+        <text x={150} y={72} textAnchor="middle" fontSize={18} fontWeight={800} fill={ink} letterSpacing={0.5}>
+          SPONSORSHIP
+        </text>
+        <Lines x={150} y={100} lines={["Builds internal", "commitment"]} gap={23} fontSize={15.5} fill={body} />
+        <text x={0} y={352} textAnchor="middle" fontSize={17} fontWeight={800} fill={ink} letterSpacing={0.5}>
+          VALIDATION
+        </text>
+        <Lines x={0} y={376} lines={["Builds internal", "confidence"]} gap={21} fontSize={14.5} fill={body} />
+
+        {/* Closed-won core */}
+        <circle cx={0} cy={215} r={108} fill={`url(#${id("won")})`} stroke={canvas} strokeWidth={5} />
+        <Trophy x={-25} y={128} width={50} height={50} color={onAccent} strokeWidth={1.8} />
+        <text x={0} y={222} textAnchor="middle" fontSize={25} fontWeight={800} fill={onAccent}>
+          CLOSED-WON
+        </text>
+        <Lines
+          x={0}
+          y={249}
+          lines={["Aligned buying group.", "Lower risk.", "Greater value."]}
+          gap={21}
+          fontSize={15}
+          fontWeight={600}
+          fill={onAccent}
+        />
+
+        {/* Influencer */}
+        <IconBadge cx={-266} cy={178} r={34} fill={role.influencer.solid} Icon={Users} />
+        <text x={-262} y={250} textAnchor="middle" fontSize={31} fontWeight={800} fill={ink}>
+          Influencer
+        </text>
+        <text x={-262} y={279} textAnchor="middle" fontSize={16.5} fontWeight={700} fill={role.influencer.text}>
+          {withSeparators("Evaluates | Shapes | De-risks")}
+        </text>
+        <Lines
+          x={-250}
+          y={318}
+          lines={["Finance Ops | IT/Security", "Procurement | Legal | End Users", "External Advisors"]}
+          gap={24}
+          fontSize={15}
+          fill={body}
+        />
+        <Lines
+          x={-175}
+          y={404}
+          lines={["Technical fit | Integration", "Compliance | Usability", "Operational impact | Risk assessment"]}
+          gap={23}
+          fontSize={14.5}
+          fill={body}
+        />
+
+        {/* Champion */}
+        <IconBadge cx={266} cy={178} r={34} fill={role.champion.solid} Icon={Megaphone} />
+        <text x={262} y={250} textAnchor="middle" fontSize={31} fontWeight={800} fill={ink}>
+          Champion
+        </text>
+        <text x={262} y={279} textAnchor="middle" fontSize={16} fontWeight={700} fill={role.champion.text}>
+          {withSeparators("Advocates | Mobilizes | Enables")}
+        </text>
+        <Lines
+          x={250}
+          y={318}
+          lines={["Treasury Leader | Finance Leader", "Business Development Lead", "Operating Executive"]}
+          gap={24}
+          fontSize={15}
+          fill={body}
+        />
+        <Lines
+          x={196}
+          y={422}
+          lines={["Business need | Internal alignment", "Stakeholder engagement", "Proof of value | Adoption"]}
+          gap={23}
+          fontSize={14.5}
+          fill={body}
+        />
+
+        {/* Arrows from the "roles are dynamic" note up into each role */}
+        {[
+          [-282, 470],
+          [-60, 500],
+          [0, 476],
+          [60, 500],
+          [282, 470],
+        ].map(([x, tipY]) => (
+          <line
+            key={x}
+            x1={x}
+            x2={x}
+            y1={584}
+            y2={tipY + 22}
+            stroke={muted}
+            strokeWidth={1.8}
+            markerEnd={`url(#${id("arrow")})`}
+          />
+        ))}
+
+        <rect x={-430} y={596} width={860} height={100} rx={8} fill={panel} stroke={primary} strokeOpacity={0.45} strokeWidth={1.2} />
+        <Users x={-172} y={614} width={30} height={30} color={primary} strokeWidth={2.4} />
+        <text x={-130} y={638} fontSize={18} fontWeight={800} fill={ink} letterSpacing={0.5}>
+          ROLES ARE DYNAMIC, NOT FIXED.
+        </text>
+        <Lines
+          x={0}
+          y={664}
+          lines={[
+            "Champions can also be decision makers or influencers, and titles alone do not establish readiness.",
+            "Readiness is shaped by decision authority, individual intent, engagement, and buying signals.",
+          ]}
+          gap={21}
+          fontSize={14}
+          fill={body}
+        />
+      </g>
+
+      {/* ---------- Right: triggers & signals ---------- */}
+      <rect x={RC} y={292} width={R - RC} height={480} rx={10} fill={panel} />
+      <ChartNoAxesColumnIncreasing x={RC + 24} y={316} width={44} height={44} color={primary} strokeWidth={3} />
+      <text x={RC + 84} y={348} fontSize={25} fontWeight={800} fill={ink}>
+        Buying Triggers &amp; Signals
+      </text>
+      <line x1={RC + 24} x2={R - 24} y1={378} y2={378} stroke={hairline} />
+      {data.triggers.map((trigger, index) => {
+        const Icon = triggerIcons[index];
+        const y = 414 + index * 41;
+        return (
+          <g key={trigger}>
+            <Icon x={RC + 30} y={y - 19} width={25} height={25} color={primary} strokeWidth={2.2} />
+            <text x={RC + 76} y={y} fontSize={15.5} fill={body}>
+              {trigger}
+            </text>
+          </g>
+        );
+      })}
+
+      <rect x={RC} y={796} width={R - RC} height={88} rx={10} fill={primary} fillOpacity={0.1} stroke={primary} strokeOpacity={0.35} />
+      <ChartColumnIncreasing x={RC + 24} y={818} width={44} height={44} color={primary} strokeWidth={2.4} />
+      <text x={RC + 84} y={835} fontSize={16.5} fontWeight={800} fill={ink}>
+        Signals change stakeholder readiness.
+      </text>
+      <text x={RC + 84} y={861} fontSize={14} fill={body}>
+        Read, adapt, and revisit as the buying group evolves.
+      </text>
+
+      {/* ---------- Right: committee size ---------- */}
+      <rect x={RC} y={908} width={R - RC} height={401} rx={10} fill={panel} />
+      <Building2 x={RC + 24} y={932} width={44} height={44} color={primary} strokeWidth={2.4} />
+      <text x={RC + 84} y={964} fontSize={25} fontWeight={800} fill={ink}>
+        Committee Size (Typical)
+      </text>
+      <line x1={RC + 24} x2={R - 24} y1={994} y2={994} stroke={hairline} />
+      {data.committeeSizes.map((row, index) => {
+        const y = 1040 + index * 58;
+        return (
+          <g key={row.segment}>
+            <Building2 x={RC + 30} y={y - 22} width={30} height={30} color={primary} strokeWidth={2.2} />
+            <text x={RC + 84} y={y} fontSize={16.5} fontWeight={800} fill={ink}>
+              {row.segment}
+            </text>
+            <text x={RC + 214} y={y} fontSize={16.5} fill={body}>
+              {row.size}
+            </text>
+            <line x1={RC + 84} x2={R - 24} y1={y + 22} y2={y + 22} stroke={hairline} />
+          </g>
+        );
+      })}
+      <Users x={RC + 24} y={1206} width={46} height={46} color={primary} strokeWidth={2.4} />
+      <text x={RC + 84} y={1226} fontSize={16.5} fontWeight={800} fill={ink}>
+        Strategic accounts
+      </text>
+      <text x={RC + 84} y={1252} fontSize={16} fill={body}>
+        Largest and most complex
+      </text>
+
+      <line x1={M} x2={R} y1={1350} y2={1350} stroke={hairline} />
+
+      {/* ---------- Role lenses ---------- */}
+      <text x={M} y={1404} fontSize={28} fontWeight={800} fill={ink}>
         Buying-Group Role Lenses
       </text>
-      <text x={40} y={243} fontSize={15} fill={body}>
+      <text x={M} y={1436} fontSize={16.5} fill={muted}>
         Illustrative roles, not fixed assignments.
       </text>
-
       {data.lenses.map((lens, index) => {
-        const top = [262, 434, 624][index];
-        const height = [160, 180, 182][index];
+        const cardWidth = (R - M - 2 * 32) / 3;
+        const x = M + index * (cardWidth + 32);
+        const top = 1466;
+        const height = 240;
         const color = role[lens.id];
         const Icon = [User, Users, Megaphone][index];
-        let line = 0;
+        let row = 0;
         return (
           <g key={lens.id} filter={`url(#${id("shadow")})`}>
-            <rect x={36} y={top} width={380} height={height} rx={6} fill={card} stroke={hairline} strokeWidth={1} />
-            <rect x={36} y={top} width={4} height={height} rx={2} fill={color.solid} />
-            <IconBadge cx={79} cy={top + 42} fill={color.solid} Icon={Icon} />
-            <text x={126} y={top + 36} fontSize={21} fontWeight={800} fill={color.text}>
+            <rect x={x} y={top} width={cardWidth} height={height} rx={10} fill={card} stroke={hairline} />
+            <rect x={x} y={top + 18} width={4} height={height - 36} rx={2} fill={color.solid} />
+            <IconBadge cx={x + 58} cy={top + 56} r={32} fill={color.solid} Icon={Icon} />
+            <text x={x + 108} y={top + 50} fontSize={23} fontWeight={800} fill={color.text}>
               {lens.title}
             </text>
-            <text x={127} y={top + 60} fontSize={15} fontWeight={700} fill={ink}>
+            <text x={x + 108} y={top + 78} fontSize={16} fontWeight={700} fill={ink}>
               {withSeparators(lens.verbs)}
             </text>
             {lens.bullets.map((bullet) => {
               const parts = Array.isArray(bullet) ? bullet : [bullet];
-              const y = top + 96 + line * 22.5;
-              line += parts.length;
+              const y = top + 130 + row * 26;
+              row += parts.length;
               return (
                 <g key={parts[0]}>
-                  <circle cx={74} cy={y - 5} r={2.6} fill={ink} />
-                  <Lines x={95} y={y} lines={parts} gap={22.5} fontSize={14.5} fill={body} textAnchor="start" />
+                  <circle cx={x + 34} cy={y - 5} r={2.8} fill={color.solid} />
+                  <Lines x={x + 50} y={y} lines={parts} gap={26} fontSize={15.5} fill={body} textAnchor="start" />
                 </g>
               );
             })}
@@ -234,261 +449,59 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
         );
       })}
 
-      {/* ---------- Centre: Venn diagram ---------- */}
-      <g>
-        <circle cx={799} cy={290} r={246} fill={`url(#${id("dm")})`} stroke={role["decision-maker"].solid} strokeOpacity={0.75} strokeWidth={1.5} />
-        <circle cx={671} cy={520} r={223} fill={`url(#${id("inf")})`} stroke={role.influencer.solid} strokeOpacity={0.75} strokeWidth={1.5} />
-        <circle cx={914} cy={521} r={217} fill={`url(#${id("ch")})`} stroke={role.champion.solid} strokeOpacity={0.75} strokeWidth={1.5} />
-      </g>
-
-      {/* Decision maker */}
-      <IconBadge cx={800} cy={100} fill={role["decision-maker"].solid} Icon={User} />
-      <text x={804} y={162} textAnchor="middle" fontSize={28} fontWeight={800} fill={ink}>
-        Decision Maker
-      </text>
-      <text x={803} y={185} textAnchor="middle" fontSize={16.5} fontWeight={600} fill={role["decision-maker"].text}>
-        {withSeparators("Approves | Funds | Commits")}
-      </text>
-      <text x={800} y={223} textAnchor="middle" fontSize={14.5} fill={body}>
-        {withSeparators("CFO | Treasurer | VP Finance | Business Owner")}
-      </text>
-      <line x1={752} x2={850} y1={239} y2={239} stroke={primary} strokeOpacity={0.6} strokeWidth={1.2} />
+      {/* ---------- Buying group development ---------- */}
+      <rect x={M} y={J.top} width={R - M} height={J.height} rx={10} fill={panel} />
       <Lines
-        x={802}
-        y={264}
-        lines={["Investment criteria | Risk tolerance", "Strategic fit | Final approval"]}
-        gap={22}
-        fontSize={14.5}
-        fill={body}
-      />
-
-      {/* Overlaps */}
-      <text x={676} y={352} textAnchor="middle" fontSize={16.5} fontWeight={800} fill={ink}>
-        VALUE + RISK
-      </text>
-      <Lines x={676} y={376} lines={["Evaluates", "the case"]} gap={20} fontSize={14.5} fill={body} />
-      <text x={930} y={352} textAnchor="middle" fontSize={16.5} fontWeight={800} fill={ink}>
-        SPONSORSHIP
-      </text>
-      <Lines x={930} y={376} lines={["Builds internal", "commitment"]} gap={20} fontSize={14.5} fill={body} />
-      <text x={800} y={607} textAnchor="middle" fontSize={16.5} fontWeight={800} fill={ink}>
-        VALIDATION
-      </text>
-      <Lines x={800} y={628} lines={["Builds internal", "confidence"]} gap={18} fontSize={13.5} fill={body} />
-
-      {/* Closed-won core */}
-      <circle cx={799} cy={477} r={93} fill={`url(#${id("won")})`} stroke={canvas} strokeWidth={4} />
-      <Trophy x={776} y={402} width={46} height={46} color={onAccent} strokeWidth={1.8} />
-      <text x={799} y={481} textAnchor="middle" fontSize={23} fontWeight={800} fill={onAccent}>
-        CLOSED-WON
-      </text>
-      <Lines
-        x={799}
-        y={503}
-        lines={["Aligned buying group.", "Lower risk.", "Greater value."]}
-        gap={20}
-        fontSize={14}
-        fontWeight={600}
-        fill={onAccent}
-      />
-
-      {/* Influencer */}
-      <IconBadge cx={568} cy={447} fill={role.influencer.solid} Icon={Users} />
-      <text x={574} y={505} textAnchor="middle" fontSize={27} fontWeight={800} fill={ink}>
-        Influencer
-      </text>
-      <text x={574} y={529} textAnchor="middle" fontSize={15.5} fontWeight={700} fill={role.influencer.text}>
-        {withSeparators("Evaluates | Shapes | De-risks")}
-      </text>
-      <Lines
-        x={583}
-        y={559}
-        lines={["Finance Ops | IT/Security", "Procurement | Legal | End Users", "External Advisors"]}
-        gap={20}
-        fontSize={13.5}
-        fill={body}
-      />
-      <Lines
-        x={622}
-        y={640}
-        lines={["Technical fit | Integration", "Compliance | Usability", "Operational impact | Risk assessment"]}
-        gap={20}
-        fontSize={13.5}
-        fill={body}
-      />
-
-      {/* Champion */}
-      <IconBadge cx={1030} cy={447} fill={role.champion.solid} Icon={Megaphone} />
-      <text x={1020} y={505} textAnchor="middle" fontSize={27} fontWeight={800} fill={ink}>
-        Champion
-      </text>
-      <text x={1008} y={529} textAnchor="middle" fontSize={14} fontWeight={700} fill={role.champion.text}>
-        {withSeparators("Advocates | Mobilizes | Enables")}
-      </text>
-      <Lines
-        x={1008}
-        y={559}
-        lines={["Treasury Leader | Finance Leader", "Business Development Lead", "Operating Executive"]}
-        gap={20}
-        fontSize={13.5}
-        fill={body}
-      />
-      <Lines
-        x={982}
-        y={642}
-        lines={["Business need | Internal alignment", "Stakeholder engagement", "Proof of value | Adoption"]}
-        gap={20}
-        fontSize={13.5}
-        fill={body}
-      />
-
-      {/* Arrows from the "roles are dynamic" note */}
-      {[
-        [543, 750, 722],
-        [747, 750, 728],
-        [795, 750, 704],
-        [843, 750, 728],
-        [1035, 750, 722],
-      ].map(([x, y1, y2]) => (
-        <line
-          key={x}
-          x1={x}
-          x2={x}
-          y1={y1}
-          y2={y2}
-          stroke={muted}
-          strokeWidth={1.8}
-          markerEnd={`url(#${id("arrow")})`}
-        />
-      ))}
-
-      <rect x={465} y={759} width={650} height={72} rx={5} fill={panel} stroke={primary} strokeOpacity={0.45} strokeWidth={1.2} />
-      <Users x={620} y={762} width={28} height={28} color={primary} strokeWidth={2.4} />
-      <text x={657} y={783} fontSize={16} fontWeight={800} fill={ink}>
-        ROLES ARE DYNAMIC, NOT FIXED.
-      </text>
-      <Lines
-        x={790}
-        y={803}
-        lines={[
-          "Champions can also be decision makers or influencers, and titles alone do not establish readiness.",
-          "Readiness is shaped by decision authority, individual intent, engagement, and buying signals.",
-        ]}
-        gap={18}
-        fontSize={12}
-        fill={body}
-      />
-
-      {/* ---------- Right: triggers & signals ---------- */}
-      <rect x={1117} y={98} width={398} height={378} rx={8} fill={panel} />
-      <ChartNoAxesColumnIncreasing x={1130} y={108} width={44} height={44} color={primary} strokeWidth={3} />
-      <text x={1201} y={137} fontSize={23} fontWeight={800} fill={ink}>
-        Buying Triggers &amp; Signals
-      </text>
-      {data.triggers.map((trigger, index) => {
-        const Icon = triggerIcons[index];
-        const y = 168 + index * 34;
-        return (
-          <g key={trigger}>
-            <Icon x={1143} y={y - 18} width={25} height={25} color={primary} strokeWidth={2.3} />
-            <text x={1205} y={y} fontSize={14.5} fill={body}>
-              {trigger}
-            </text>
-          </g>
-        );
-      })}
-      <line x1={1141} x2={1500} y1={470} y2={470} stroke={hairline} />
-
-      <rect x={1147} y={486} width={362} height={58} rx={6} fill={primary} fillOpacity={0.1} stroke={primary} strokeOpacity={0.35} />
-      <ChartColumnIncreasing x={1159} y={492} width={42} height={42} color={primary} strokeWidth={2.4} />
-      <text x={1218} y={511} fontSize={14.5} fontWeight={800} fill={ink}>
-        Signals change stakeholder readiness.
-      </text>
-      <text x={1218} y={531} fontSize={11.5} fill={body}>
-        Read, adapt, and revisit as the buying group evolves.
-      </text>
-
-      {/* ---------- Right: committee size ---------- */}
-      <rect x={1147} y={561} width={368} height={256} rx={8} fill={panel} />
-      <Building2 x={1158} y={568} width={42} height={42} color={primary} strokeWidth={2.4} />
-      <text x={1217} y={596} fontSize={22} fontWeight={800} fill={ink}>
-        Committee Size (Typical)
-      </text>
-      {data.committeeSizes.map((row, index) => {
-        const y = [637, 680, 727][index];
-        return (
-          <g key={row.segment}>
-            <Building2 x={1164} y={y - 22} width={30} height={30} color={primary} strokeWidth={2.2} />
-            <text x={1229} y={y} fontSize={15} fontWeight={800} fill={ink}>
-              {row.segment}
-            </text>
-            <text x={1352} y={y} fontSize={15} fill={body}>
-              {row.size}
-            </text>
-            <line x1={1229} x2={1500} y1={y + 17} y2={y + 17} stroke={hairline} />
-          </g>
-        );
-      })}
-      <Users x={1158} y={756} width={48} height={48} color={primary} strokeWidth={2.4} />
-      <text x={1229} y={775} fontSize={15} fontWeight={800} fill={ink}>
-        Strategic accounts
-      </text>
-      <text x={1229} y={797} fontSize={15} fill={body}>
-        Largest and most complex
-      </text>
-
-      {/* ---------- Bottom: buying group development ---------- */}
-      <rect x={24} y={845} width={1491} height={115} rx={6} fill={panel} />
-      <Lines
-        x={40}
-        y={877}
+        x={M + 22}
+        y={J.top + 52}
         lines={["Buying Group", "Development"]}
-        gap={25}
-        fontSize={23}
+        gap={29}
+        fontSize={25}
         fontWeight={800}
         fill={ink}
         textAnchor="start"
       />
       <Lines
-        x={42}
-        y={926}
+        x={M + 22}
+        y={J.top + 116}
         lines={["A signal-driven journey", "to closed-won."]}
-        gap={20}
-        fontSize={14.5}
-        fill={body}
+        gap={22}
+        fontSize={15}
+        fill={muted}
         textAnchor="start"
       />
       {data.journey.map((step, index) => {
-        const start = journeyStarts[index];
-        const end = journeyStarts[index + 1] ?? journeyEnd;
-        const tip = 42;
+        const start = J.start + index * J.step;
+        const end = start + J.step;
+        const mid = J.top + J.height / 2;
+        const bottom = J.top + J.height;
         const color = journeyColors[index];
         const points = [
-          [start, 845],
-          [end, 845],
-          [end + tip, 902.5],
-          [end, 960],
-          [start, 960],
-          [start + tip, 902.5],
+          [start, J.top],
+          [end, J.top],
+          [end + J.tip, mid],
+          [end, bottom],
+          [start, bottom],
+          [start + J.tip, mid],
         ]
           .map((p) => p.join(","))
           .join(" ");
         return (
           <g key={step.title}>
             <polygon points={points} fill={color} />
-            <circle cx={start + 75} cy={879} r={22} fill={ink} />
-            <text x={start + 75} y={887} textAnchor="middle" fontSize={22} fontWeight={800} fill={color}>
+            <circle cx={start + 74} cy={J.top + 46} r={22} fill={ink} />
+            <text x={start + 74} y={J.top + 54} textAnchor="middle" fontSize={21} fontWeight={800} fill={color}>
               {index + 1}
             </text>
-            <text x={start + 118} y={880} fontSize={18} fontWeight={800} fill={ink}>
+            <text x={start + 108} y={J.top + 53} fontSize={20} fontWeight={800} fill={ink}>
               {step.title}
             </text>
             <Lines
-              x={start + 118}
-              y={905}
+              x={start + 74}
+              y={J.top + 98}
               lines={step.lines}
-              gap={19}
-              fontSize={14}
+              gap={22}
+              fontSize={15}
               fill={ink}
               fillOpacity={0.88}
               textAnchor="start"
@@ -498,23 +511,24 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
       })}
 
       {/* ---------- Footer ---------- */}
-      <text x={28} y={996} fontSize={17} fontWeight={800} fill={ink}>
+      <line x1={M} x2={R} y1={1946} y2={1946} stroke={hairline} />
+      <text x={M} y={1980} fontSize={18} fontWeight={800} fill={ink}>
         Bank of the West (BMO)
-        <tspan dx={18} fontWeight={400} fill={muted}>
+        <tspan dx={18} fontWeight={400} fill={separator}>
           |
         </tspan>
-        <tspan dx={18} fontSize={14.5} fontWeight={500} fill={primary}>
+        <tspan dx={18} fontSize={15.5} fontWeight={500} fill={primary}>
           TreasuryNow
         </tspan>
-        <tspan dx={14} fontWeight={400} fill={muted}>
+        <tspan dx={14} fontWeight={400} fill={separator}>
           |
         </tspan>
-        <tspan dx={14} fontSize={14.5} fontWeight={500} fill={primary}>
+        <tspan dx={14} fontSize={15.5} fontWeight={500} fill={primary}>
           Enterprise Loans &amp; Business Development (“One Client &amp; One Desk”)
         </tspan>
       </text>
-      <rect x={1222} y={989} width={52} height={3} rx={1.5} fill={`url(#${id("teal")})`} />
-      <text x={1287} y={996} fontSize={16} fill={body}>
+      <rect x={R - 360} y={1973} width={52} height={3} rx={1.5} fill={`url(#${id("teal")})`} />
+      <text x={R} y={1980} textAnchor="end" fontSize={17} fill={body}>
         Signals. Stakeholders. Pipeline.
       </text>
     </svg>
