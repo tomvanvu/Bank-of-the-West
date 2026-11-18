@@ -30,6 +30,9 @@ src/components/site-header.tsx             Sticky header, nav, CTAs, mobile menu
 src/components/site-footer.tsx             Footer
 src/components/case-study/case-metrics.tsx Outcome metrics row
 src/components/case-study/abx-diagram.tsx  Interactive ABX diagram (Decision maker / Influencer / Champion lens)
+src/components/case-study/buying-committee.tsx          Buying committee section + Expand viewer (zoom, Esc to close)
+src/components/case-study/buying-committee-graphic.tsx  The Buying Committee infographic as a vector SVG (1536×1024 canvas)
+src/data/buying-committee.ts               Infographic copy: role lenses, triggers, committee sizes, journey
 src/components/case-study/more-selected-work.tsx
 src/pages/bank-of-the-west.tsx             Page composition
 ```

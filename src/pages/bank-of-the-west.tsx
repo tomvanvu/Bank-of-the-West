@@ -1,6 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 
 import { AbxDiagram } from "@/components/case-study/abx-diagram";
+import { BuyingCommittee } from "@/components/case-study/buying-committee";
 import { CaseMetrics } from "@/components/case-study/case-metrics";
 import { MoreSelectedWork } from "@/components/case-study/more-selected-work";
 import { SiteFooter } from "@/components/site-footer";
@@ -39,6 +40,7 @@ export function BankOfTheWestPage() {
             <p>{project.approach}</p>
           </section>
         </div>
+        <BuyingCommittee />
         <AbxDiagram />
         <MoreSelectedWork items={moreSelectedWork} />
       </main>

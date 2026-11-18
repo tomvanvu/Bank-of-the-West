@@ -710,3 +710,146 @@ a:focus-visible,summary:focus-visible {
 .abx-impact h3,.abx-impact dt,.abx-diagram .abx-cycle-heading h3,.abx-diagram .abx-cycle-heading svg,.abx-diagram .abx-role-heading h3,.abx-diagram .abx-role-heading svg,.abx-diagram .abx-emphasis,.abx-diagram .abx-provider-name,.abx-diagram .abx-provider-arrow,.abx-diagram .abx-role-phase h4,.abx-diagram .abx-feedback p:first-child,.abx-diagram .abx-feedback svg,.abx-diagram .abx-connector svg,.abx-diagram .abx-connector span,.abx-diagram .abx-learning-cycle li span,.abx-diagram .abx-learning-cycle li svg {
   color: var(--primary);
 }
+
+/* ---------- Buying committee infographic ---------- */
+.committee {
+  border-top: 1px solid var(--border);
+  padding-block: 48px 40px;
+}
+.committee-intro {
+  max-width: 880px;
+}
+.committee-title {
+  text-wrap: balance;
+  margin-top: 18px;
+  font-size: 32px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.committee-copy {
+  color: var(--muted-foreground);
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+.committee-figure {
+  margin-top: 32px;
+}
+.committee-figure-bar {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  display: flex;
+}
+.committee-figure-bar > p {
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.committee-frame {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  background: #f8fafd;
+}
+.committee-hit {
+  cursor: zoom-in;
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+}
+.committee-hit:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -4px;
+}
+.committee-expand {
+  flex: none;
+  font-size: 12px;
+}
+.committee-figure figcaption {
+  color: var(--muted-foreground);
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.committee-figure figcaption strong {
+  color: var(--foreground);
+  font-weight: 650;
+}
+.committee-dialog {
+  background: transparent;
+  border: 0;
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+.committee-dialog::backdrop {
+  background: oklch(10% 0 0 / 0.88);
+  backdrop-filter: blur(4px);
+}
+.committee-viewer {
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.committee-toolbar {
+  background: var(--header-surface);
+  border-bottom: 1px solid var(--border);
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  display: flex;
+}
+.committee-toolbar > p {
+  font-size: 14px;
+  font-weight: 700;
+}
+.committee-zoom {
+  color: var(--muted-foreground);
+  text-align: center;
+  min-width: 48px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.committee-canvas {
+  /* Width at which the 3:2 graphic fits the viewer both horizontally and vertically. */
+  --committee-fit: min(100%, (100dvh - 106px) * 1.5);
+  flex: 1;
+  overflow: auto;
+  padding: 24px;
+  overscroll-behavior: contain;
+}
+.committee-canvas:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.committee-canvas-graphic {
+  margin-inline: auto;
+  max-width: none;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px oklch(0% 0 0 / 0.5);
+}
+@media (width<=600px) {
+  .committee-title {
+    font-size: 25px;
+  }
+  .committee-canvas {
+    --committee-fit: min(100%, (100dvh - 82px) * 1.5);
+  }
+  .committee-toolbar {
+    padding: 8px 12px;
+  }
+  .committee-canvas {
+    padding: 12px;
+  }
+}
