@@ -4,10 +4,13 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  // Relative asset URLs so the build works from any sub-path,
+  // e.g. GitHub Pages at https://<user>.github.io/Bank-of-the-West/.
+  base: "./",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
 });

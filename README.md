@@ -16,6 +16,16 @@ npm run build    # type-check + production build into dist/
 npm run preview  # serve the production build
 ```
 
+## Publishing (GitHub Pages)
+
+Every push to `main` builds the site and deploys it to GitHub Pages via
+`.github/workflows/deploy-pages.yml` (it can also be run by hand from the Actions tab).
+
+One-time setup in GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The site is then served at `https://tomvanvu.github.io/Bank-of-the-West/`.
+
+Note: Pages on a private repository requires a paid GitHub plan, and the published site is public.
+
 ## Structure
 
 ```
@@ -34,6 +44,7 @@ src/components/case-study/buying-committee.tsx          Buying committee section
 src/components/case-study/buying-committee-graphic.tsx  The Buying Committee infographic as a vector SVG (1536×1024 canvas)
 src/data/buying-committee.ts               Infographic copy: role lenses, triggers, committee sizes, journey
 src/components/case-study/more-selected-work.tsx
+.github/workflows/deploy-pages.yml         Build + deploy to GitHub Pages on push to main
 src/pages/bank-of-the-west.tsx             Page composition
 ```
 
