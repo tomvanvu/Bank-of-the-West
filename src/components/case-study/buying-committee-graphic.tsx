@@ -23,14 +23,26 @@ import { cn } from "@/lib/utils";
 export const GRAPHIC_WIDTH = 1536;
 export const GRAPHIC_HEIGHT = 1024;
 
-const ink = "#0f1f3d";
-const body = "#1d2b45";
-const muted = "#5b6880";
-const panel = "#eef2f8";
+/*
+ * Dark palette derived from the site's oklch tokens (src/styles.css):
+ * surfaces step up from --card, text uses --foreground / --muted-foreground,
+ * and --primary is the accent. Role hues are tuned for contrast on dark gray
+ * (all text pairs ≥ 4.5:1, most ≥ 8:1).
+ */
+const canvas = "#141516"; // oklch(19.5% .002 270) — --card
+const panel = "#1c1d1e"; // oklch(23% .003 270)
+const card = "#242527"; // oklch(26.5% .004 270)
+const hairline = "#37383a"; // oklch(34% .004 270)
+const ink = "#f4f5f6"; // oklch(97% .002 270) — --foreground
+const body = "#cdced0"; // oklch(85% .004 270)
+const muted = "#949598"; // oklch(67% .005 270) — --muted-foreground
+const separator = "#68696c"; // oklch(52% .005 270)
+const primary = "#85c4ff"; // oklch(80% .107 248) — --primary
+const onAccent = "#040e1a"; // oklch(16% .03 250) — --primary-foreground
 const role = {
-  "decision-maker": { solid: "#1f63c6", text: "#1a56b0" },
-  influencer: { solid: "#0e6f64", text: "#0d655b" },
-  champion: { solid: "#5d3fa6", text: "#4f3591" },
+  "decision-maker": { solid: "#63aaec", text: "#85c4ff" },
+  influencer: { solid: "#46bba5", text: "#75dac4" },
+  champion: { solid: "#a58de6", text: "#c2b1f8" },
 } as const;
 
 const triggerIcons: LucideIcon[] = [
@@ -45,7 +57,7 @@ const triggerIcons: LucideIcon[] = [
   MousePointer2,
 ];
 
-const journeyColors = ["#1e558f", "#2b7cc4", "#13867f", "#6447b0", "#4a3290"];
+const journeyColors = ["#1a3f66", "#145080", "#005451", "#4d397c", "#3b296b"];
 const journeyStarts = [205, 452, 694, 930, 1180];
 const journeyEnd = 1452;
 
@@ -56,8 +68,8 @@ function IconBadge({ cx, cy, r = 32, fill, Icon }: IconBadgeProps) {
   return (
     <g>
       <circle cx={cx} cy={cy} r={r} fill={fill} />
-      <circle cx={cx} cy={cy} r={r - 3} fill="none" stroke="#fff" strokeOpacity={0.25} strokeWidth={1.5} />
-      <Icon x={cx - size / 2} y={cy - size / 2} width={size} height={size} color="#fff" strokeWidth={2.4} />
+      <circle cx={cx} cy={cy} r={r - 3} fill="none" stroke={onAccent} strokeOpacity={0.2} strokeWidth={1.5} />
+      <Icon x={cx - size / 2} y={cy - size / 2} width={size} height={size} color={onAccent} strokeWidth={2.4} />
     </g>
   );
 }
@@ -70,7 +82,7 @@ function withSeparators(text: string): ReactNode {
     i === 0
       ? [part]
       : [
-          <tspan key={`sep-${i}`} fill="#8a97ad" fontWeight={300} dx={6}>
+          <tspan key={`sep-${i}`} fill={separator} fontWeight={400} dx={6}>
             |
           </tspan>,
           <tspan key={`part-${i}`} dx={6}>
@@ -130,38 +142,38 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
 
       <defs>
         <radialGradient id={id("dm")} cx="50%" cy="45%" r="55%">
-          <stop offset="0%" stopColor="#e3f2fd" />
-          <stop offset="70%" stopColor="#a9d6f7" />
-          <stop offset="100%" stopColor="#6fb6ee" />
+          <stop offset="0%" stopColor={role["decision-maker"].solid} stopOpacity={0.05} />
+          <stop offset="70%" stopColor={role["decision-maker"].solid} stopOpacity={0.14} />
+          <stop offset="100%" stopColor={role["decision-maker"].solid} stopOpacity={0.3} />
         </radialGradient>
         <radialGradient id={id("inf")} cx="45%" cy="50%" r="55%">
-          <stop offset="0%" stopColor="#e5f6ef" />
-          <stop offset="70%" stopColor="#b2e3d0" />
-          <stop offset="100%" stopColor="#7fcfb4" />
+          <stop offset="0%" stopColor={role.influencer.solid} stopOpacity={0.05} />
+          <stop offset="70%" stopColor={role.influencer.solid} stopOpacity={0.14} />
+          <stop offset="100%" stopColor={role.influencer.solid} stopOpacity={0.3} />
         </radialGradient>
         <radialGradient id={id("ch")} cx="55%" cy="50%" r="55%">
-          <stop offset="0%" stopColor="#f0eafc" />
-          <stop offset="70%" stopColor="#cdbdf1" />
-          <stop offset="100%" stopColor="#a68ce3" />
+          <stop offset="0%" stopColor={role.champion.solid} stopOpacity={0.05} />
+          <stop offset="70%" stopColor={role.champion.solid} stopOpacity={0.14} />
+          <stop offset="100%" stopColor={role.champion.solid} stopOpacity={0.3} />
         </radialGradient>
         <radialGradient id={id("won")} cx="50%" cy="40%" r="65%">
-          <stop offset="0%" stopColor="#1b3a66" />
-          <stop offset="100%" stopColor="#0a1a33" />
+          <stop offset="0%" stopColor="#9cd0ff" />
+          <stop offset="100%" stopColor={role["decision-maker"].solid} />
         </radialGradient>
         <linearGradient id={id("teal")} x1="0" x2="1">
-          <stop offset="0%" stopColor="#0e7c74" />
-          <stop offset="100%" stopColor="#2a9d8f" stopOpacity={0.4} />
+          <stop offset="0%" stopColor={primary} />
+          <stop offset="100%" stopColor={primary} stopOpacity={0.15} />
         </linearGradient>
         <marker id={id("arrow")} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0 1 L10 5 L0 9 z" fill={ink} />
+          <path d="M0 1 L10 5 L0 9 z" fill={muted} />
         </marker>
         <filter id={id("shadow")} x="-10%" y="-10%" width="120%" height="130%">
-          <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#0f1f3d" floodOpacity="0.08" />
+          <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#000" floodOpacity="0.35" />
         </filter>
       </defs>
 
       {/* Canvas */}
-      <rect width={GRAPHIC_WIDTH} height={GRAPHIC_HEIGHT} fill="#f8fafd" />
+      <rect width={GRAPHIC_WIDTH} height={GRAPHIC_HEIGHT} fill={canvas} />
 
       {/* ---------- Header ---------- */}
       <text x={24} y={58} fontSize={52} fontWeight={800} fill={ink} letterSpacing={-1}>
@@ -198,7 +210,7 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
         let line = 0;
         return (
           <g key={lens.id} filter={`url(#${id("shadow")})`}>
-            <rect x={36} y={top} width={380} height={height} rx={6} fill="#fff" />
+            <rect x={36} y={top} width={380} height={height} rx={6} fill={card} stroke={hairline} strokeWidth={1} />
             <rect x={36} y={top} width={4} height={height} rx={2} fill={color.solid} />
             <IconBadge cx={79} cy={top + 42} fill={color.solid} Icon={Icon} />
             <text x={126} y={top + 36} fontSize={21} fontWeight={800} fill={color.text}>
@@ -224,23 +236,23 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
 
       {/* ---------- Centre: Venn diagram ---------- */}
       <g>
-        <circle cx={799} cy={290} r={246} fill={`url(#${id("dm")})`} fillOpacity={0.75} stroke="#4f9fe0" strokeWidth={1.5} />
-        <circle cx={671} cy={520} r={223} fill={`url(#${id("inf")})`} fillOpacity={0.62} stroke="#3ea58a" strokeWidth={1.5} />
-        <circle cx={914} cy={521} r={217} fill={`url(#${id("ch")})`} fillOpacity={0.62} stroke="#8d6fd8" strokeWidth={1.5} />
+        <circle cx={799} cy={290} r={246} fill={`url(#${id("dm")})`} stroke={role["decision-maker"].solid} strokeOpacity={0.75} strokeWidth={1.5} />
+        <circle cx={671} cy={520} r={223} fill={`url(#${id("inf")})`} stroke={role.influencer.solid} strokeOpacity={0.75} strokeWidth={1.5} />
+        <circle cx={914} cy={521} r={217} fill={`url(#${id("ch")})`} stroke={role.champion.solid} strokeOpacity={0.75} strokeWidth={1.5} />
       </g>
 
       {/* Decision maker */}
-      <IconBadge cx={800} cy={100} fill="#1f6fd6" Icon={User} />
+      <IconBadge cx={800} cy={100} fill={role["decision-maker"].solid} Icon={User} />
       <text x={804} y={162} textAnchor="middle" fontSize={28} fontWeight={800} fill={ink}>
         Decision Maker
       </text>
-      <text x={803} y={185} textAnchor="middle" fontSize={16.5} fontWeight={600} fill="#173f7a">
+      <text x={803} y={185} textAnchor="middle" fontSize={16.5} fontWeight={600} fill={role["decision-maker"].text}>
         {withSeparators("Approves | Funds | Commits")}
       </text>
       <text x={800} y={223} textAnchor="middle" fontSize={14.5} fill={body}>
         {withSeparators("CFO | Treasurer | VP Finance | Business Owner")}
       </text>
-      <line x1={752} x2={850} y1={239} y2={239} stroke="#4f9fe0" strokeWidth={1.2} />
+      <line x1={752} x2={850} y1={239} y2={239} stroke={primary} strokeOpacity={0.6} strokeWidth={1.2} />
       <Lines
         x={802}
         y={264}
@@ -255,7 +267,7 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
         VALUE + RISK
       </text>
       <Lines x={676} y={376} lines={["Evaluates", "the case"]} gap={20} fontSize={14.5} fill={body} />
-      <text x={930} y={352} textAnchor="middle" fontSize={16.5} fontWeight={800} fill="#2b2470">
+      <text x={930} y={352} textAnchor="middle" fontSize={16.5} fontWeight={800} fill={ink}>
         SPONSORSHIP
       </text>
       <Lines x={930} y={376} lines={["Builds internal", "commitment"]} gap={20} fontSize={14.5} fill={body} />
@@ -265,9 +277,9 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
       <Lines x={800} y={628} lines={["Builds internal", "confidence"]} gap={18} fontSize={13.5} fill={body} />
 
       {/* Closed-won core */}
-      <circle cx={799} cy={477} r={93} fill={`url(#${id("won")})`} stroke="#fff" strokeOpacity={0.5} strokeWidth={2} />
-      <Trophy x={776} y={402} width={46} height={46} color="#fff" strokeWidth={1.8} />
-      <text x={799} y={481} textAnchor="middle" fontSize={23} fontWeight={800} fill="#fff">
+      <circle cx={799} cy={477} r={93} fill={`url(#${id("won")})`} stroke={canvas} strokeWidth={4} />
+      <Trophy x={776} y={402} width={46} height={46} color={onAccent} strokeWidth={1.8} />
+      <text x={799} y={481} textAnchor="middle" fontSize={23} fontWeight={800} fill={onAccent}>
         CLOSED-WON
       </text>
       <Lines
@@ -276,7 +288,8 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
         lines={["Aligned buying group.", "Lower risk.", "Greater value."]}
         gap={20}
         fontSize={14}
-        fill="#fff"
+        fontWeight={600}
+        fill={onAccent}
       />
 
       {/* Influencer */}
@@ -284,7 +297,7 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
       <text x={574} y={505} textAnchor="middle" fontSize={27} fontWeight={800} fill={ink}>
         Influencer
       </text>
-      <text x={574} y={529} textAnchor="middle" fontSize={15.5} fontWeight={700} fill="#0f4a45">
+      <text x={574} y={529} textAnchor="middle" fontSize={15.5} fontWeight={700} fill={role.influencer.text}>
         {withSeparators("Evaluates | Shapes | De-risks")}
       </text>
       <Lines
@@ -309,7 +322,7 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
       <text x={1020} y={505} textAnchor="middle" fontSize={27} fontWeight={800} fill={ink}>
         Champion
       </text>
-      <text x={1012} y={529} textAnchor="middle" fontSize={15} fontWeight={700} fill="#2f2470">
+      <text x={1008} y={529} textAnchor="middle" fontSize={14} fontWeight={700} fill={role.champion.text}>
         {withSeparators("Advocates | Mobilizes | Enables")}
       </text>
       <Lines
@@ -343,14 +356,14 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
           x2={x}
           y1={y1}
           y2={y2}
-          stroke={ink}
+          stroke={muted}
           strokeWidth={1.8}
           markerEnd={`url(#${id("arrow")})`}
         />
       ))}
 
-      <rect x={465} y={759} width={650} height={72} rx={5} fill="#f2f6fc" stroke="#9dbbe0" strokeWidth={1.2} />
-      <Users x={620} y={762} width={28} height={28} color={ink} strokeWidth={2.4} />
+      <rect x={465} y={759} width={650} height={72} rx={5} fill={panel} stroke={primary} strokeOpacity={0.45} strokeWidth={1.2} />
+      <Users x={620} y={762} width={28} height={28} color={primary} strokeWidth={2.4} />
       <text x={657} y={783} fontSize={16} fontWeight={800} fill={ink}>
         ROLES ARE DYNAMIC, NOT FIXED.
       </text>
@@ -368,7 +381,7 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
 
       {/* ---------- Right: triggers & signals ---------- */}
       <rect x={1117} y={98} width={398} height={378} rx={8} fill={panel} />
-      <ChartNoAxesColumnIncreasing x={1130} y={108} width={44} height={44} color={ink} strokeWidth={3} />
+      <ChartNoAxesColumnIncreasing x={1130} y={108} width={44} height={44} color={primary} strokeWidth={3} />
       <text x={1201} y={137} fontSize={23} fontWeight={800} fill={ink}>
         Buying Triggers &amp; Signals
       </text>
@@ -377,17 +390,17 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
         const y = 168 + index * 34;
         return (
           <g key={trigger}>
-            <Icon x={1143} y={y - 18} width={25} height={25} color={ink} strokeWidth={2.3} />
+            <Icon x={1143} y={y - 18} width={25} height={25} color={primary} strokeWidth={2.3} />
             <text x={1205} y={y} fontSize={14.5} fill={body}>
               {trigger}
             </text>
           </g>
         );
       })}
-      <line x1={1141} x2={1500} y1={470} y2={470} stroke="#cfd8e6" />
+      <line x1={1141} x2={1500} y1={470} y2={470} stroke={hairline} />
 
-      <rect x={1147} y={486} width={362} height={58} rx={6} fill="#dde8f6" />
-      <ChartColumnIncreasing x={1159} y={492} width={42} height={42} color="#1f63c6" strokeWidth={2.4} />
+      <rect x={1147} y={486} width={362} height={58} rx={6} fill={primary} fillOpacity={0.1} stroke={primary} strokeOpacity={0.35} />
+      <ChartColumnIncreasing x={1159} y={492} width={42} height={42} color={primary} strokeWidth={2.4} />
       <text x={1218} y={511} fontSize={14.5} fontWeight={800} fill={ink}>
         Signals change stakeholder readiness.
       </text>
@@ -397,7 +410,7 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
 
       {/* ---------- Right: committee size ---------- */}
       <rect x={1147} y={561} width={368} height={256} rx={8} fill={panel} />
-      <Building2 x={1158} y={568} width={42} height={42} color={ink} strokeWidth={2.4} />
+      <Building2 x={1158} y={568} width={42} height={42} color={primary} strokeWidth={2.4} />
       <text x={1217} y={596} fontSize={22} fontWeight={800} fill={ink}>
         Committee Size (Typical)
       </text>
@@ -405,18 +418,18 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
         const y = [637, 680, 727][index];
         return (
           <g key={row.segment}>
-            <Building2 x={1164} y={y - 22} width={30} height={30} color={ink} strokeWidth={2.2} />
+            <Building2 x={1164} y={y - 22} width={30} height={30} color={primary} strokeWidth={2.2} />
             <text x={1229} y={y} fontSize={15} fontWeight={800} fill={ink}>
               {row.segment}
             </text>
             <text x={1352} y={y} fontSize={15} fill={body}>
               {row.size}
             </text>
-            <line x1={1229} x2={1500} y1={y + 17} y2={y + 17} stroke="#cfd8e6" />
+            <line x1={1229} x2={1500} y1={y + 17} y2={y + 17} stroke={hairline} />
           </g>
         );
       })}
-      <Users x={1158} y={756} width={48} height={48} color={ink} strokeWidth={2.4} />
+      <Users x={1158} y={756} width={48} height={48} color={primary} strokeWidth={2.4} />
       <text x={1229} y={775} fontSize={15} fontWeight={800} fill={ink}>
         Strategic accounts
       </text>
@@ -463,11 +476,11 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
         return (
           <g key={step.title}>
             <polygon points={points} fill={color} />
-            <circle cx={start + 75} cy={879} r={22} fill="#fff" />
+            <circle cx={start + 75} cy={879} r={22} fill={ink} />
             <text x={start + 75} y={887} textAnchor="middle" fontSize={22} fontWeight={800} fill={color}>
               {index + 1}
             </text>
-            <text x={start + 118} y={880} fontSize={18} fontWeight={800} fill="#fff">
+            <text x={start + 118} y={880} fontSize={18} fontWeight={800} fill={ink}>
               {step.title}
             </text>
             <Lines
@@ -476,8 +489,8 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
               lines={step.lines}
               gap={19}
               fontSize={14}
-              fill="#fff"
-              fillOpacity={0.92}
+              fill={ink}
+              fillOpacity={0.88}
               textAnchor="start"
             />
           </g>
@@ -490,13 +503,13 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
         <tspan dx={18} fontWeight={400} fill={muted}>
           |
         </tspan>
-        <tspan dx={18} fontSize={14.5} fontWeight={500} fill="#1a56b0">
+        <tspan dx={18} fontSize={14.5} fontWeight={500} fill={primary}>
           TreasuryNow
         </tspan>
         <tspan dx={14} fontWeight={400} fill={muted}>
           |
         </tspan>
-        <tspan dx={14} fontSize={14.5} fontWeight={500} fill="#1a56b0">
+        <tspan dx={14} fontSize={14.5} fontWeight={500} fill={primary}>
           Enterprise Loans &amp; Business Development (“One Client &amp; One Desk”)
         </tspan>
       </text>

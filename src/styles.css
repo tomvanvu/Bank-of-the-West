@@ -754,7 +754,7 @@ a:focus-visible,summary:focus-visible {
   border-radius: 8px;
   position: relative;
   overflow: hidden;
-  background: #f8fafd;
+  background: var(--card);
 }
 .committee-hit {
   cursor: zoom-in;
@@ -836,6 +836,7 @@ a:focus-visible,summary:focus-visible {
 .committee-canvas-graphic {
   margin-inline: auto;
   max-width: none;
+  border: 1px solid var(--border);
   border-radius: 8px;
   box-shadow: 0 20px 60px oklch(0% 0 0 / 0.5);
 }
