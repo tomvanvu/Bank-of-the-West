@@ -9,6 +9,14 @@ type Filter = AdSegmentId | "all";
 
 const segmentById = Object.fromEntries(adShowcase.segments.map((s) => [s.id, s]));
 
+/** "All" view: alternate segments (upmarket, mid-market, SMB, ...) so the carousel opens on a mix. */
+const interleaved = (() => {
+  const queues = adShowcase.segments.map((segment) => adShowcase.ads.filter((ad) => ad.segment === segment.id));
+  const out: Ad[] = [];
+  for (let i = 0; out.length < adShowcase.ads.length; i++) queues.forEach((q) => q[i] && out.push(q[i]));
+  return out;
+})();
+
 /** Wide display units get a wider slide so they stay legible in the carousel. */
 const isWide = (ad: Ad) => ad.width / ad.height > 1.15;
 
@@ -19,7 +27,7 @@ export function AdShowcase() {
   const trackRef = useRef<HTMLUListElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const ads = filter === "all" ? adShowcase.ads : adShowcase.ads.filter((ad) => ad.segment === filter);
+  const ads = filter === "all" ? interleaved : adShowcase.ads.filter((ad) => ad.segment === filter);
   const openAd = openIndex === null ? null : ads[openIndex];
 
   const updateEdges = useCallback(() => {
