@@ -41,7 +41,9 @@ export function BuyingCommittee() {
         <p className="committee-copy">
           For TreasuryNow and Enterprise Loans &amp; Business Development (“One Client &amp; One Desk”), every deal was
           won by a committee, not a single buyer. The program mapped the buying group, tracked each stakeholder’s
-          signals, and engaged decision makers, influencers, and champions across the journey to closed-won.
+          signals, and engaged decision makers, influencers, and champions across the journey to closed-won. Buying stages
+          ran on different clocks by segment: SMBs buy fast, mid-market buyers need flexibility and automation, and
+          enterprises run long, multi-stakeholder cycles.
         </p>
       </div>
 
@@ -64,8 +66,8 @@ export function BuyingCommittee() {
           </button>
         </div>
         <figcaption>
-          The Buying Committee: role lenses, buying triggers, committee size, and the signal-driven journey to
-          closed-won. Select <strong>Expand</strong> for the full-resolution view.
+          The Buying Committee: role lenses, buying triggers, committee size, buying stages by segment, and the
+          signal-driven journey to closed-won. Select <strong>Expand</strong> for the full-resolution view.
         </figcaption>
       </figure>
 

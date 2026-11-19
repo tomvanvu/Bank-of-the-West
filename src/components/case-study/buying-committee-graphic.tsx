@@ -19,16 +19,16 @@ import {
 import { buyingCommittee as data } from "@/data/buying-committee";
 import { cn } from "@/lib/utils";
 
-/** Design canvas — every coordinate below is on this 1536 × 1024 grid. */
+/** Design canvas — every coordinate below is on this 1536 × 2528 grid. */
 export const GRAPHIC_WIDTH = 1536;
-export const GRAPHIC_HEIGHT = 2016;
+export const GRAPHIC_HEIGHT = 2528;
 
 /* Layout grid */
 const M = 56; // outer margin
 const R = GRAPHIC_WIDTH - M; // right edge of content
 const RC = 1052; // left edge of the right-hand panels
 const V = { x: 540, y: 612 }; // Venn origin (centre of the decision-maker circle)
-const J = { top: 1750, height: 166, start: 286, step: 228, tip: 44 }; // journey band
+const J = { top: 2262, height: 166, start: 286, step: 228, tip: 44 }; // journey band
 
 /*
  * Dark palette derived from the site's oklch tokens (src/styles.css):
@@ -63,6 +63,11 @@ const triggerIcons: LucideIcon[] = [
   Users,
   MousePointer2,
 ];
+
+/** Buying stages by segment: rows share one month scale so cycle lengths compare directly. */
+const S = { top: 1750, rowTop: 1904, rowHeight: 92, rowGap: 12, trackLeft: 330, trackRight: RC - 40, months: 18 };
+const monthX = (m: number) => S.trackLeft + (m / S.months) * (S.trackRight - S.trackLeft);
+const stageColors = { engagement: "#46bba5", consideration: "#63aaec", abx: "#a58de6" } as const;
 
 const journeyColors = ["#1a3f66", "#145080", "#005451", "#4d397c", "#3b296b"];
 
@@ -142,7 +147,9 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
         Venn diagram of the buying committee: decision makers approve, fund and commit; influencers evaluate,
         shape and de-risk; champions advocate, mobilize and enable. Value and risk, sponsorship and validation sit
         in the overlaps, with closed-won at the centre. Side panels list buying triggers and signals and typical
-        committee sizes, and a five-step journey runs Prioritize, Engage, Orchestrate, Accelerate, Convert.
+        committee sizes. A buying-stage band compares how long SMB (weeks to 3 months), mid-market (3 to 6
+        months) and enterprise (6 to 18+ months) buyers spend in engagement, consideration and the ABM/ABX sales
+        cycle, and what each values. A five-step journey runs Prioritize, Engage, Orchestrate, Accelerate, Convert.
       </desc>
 
       <defs>
@@ -449,6 +456,115 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
         );
       })}
 
+      {/* ---------- Buying stages by segment ---------- */}
+      <line x1={M} x2={R} y1={S.top} y2={S.top} stroke={hairline} />
+      <text x={M} y={S.top + 54} fontSize={28} fontWeight={800} fill={ink}>
+        Buying Stages by Segment
+      </text>
+      <text x={M} y={S.top + 86} fontSize={16.5} fill={muted}>
+        Same stages, different clocks. Bars share one time scale, ending at closed-won (●); ranges are typical, not fixed.
+      </text>
+      {data.stages.map((stage, index) => {
+        const x = [R - 508, R - 362, R - 196][index];
+        return (
+          <g key={stage.id}>
+            <rect x={x} y={S.top + 40} width={16} height={16} rx={4} fill={stageColors[stage.id]} />
+            <text x={x + 26} y={S.top + 54} fontSize={15} fontWeight={700} fill={body}>
+              {stage.label}
+            </text>
+          </g>
+        );
+      })}
+      <text x={M + 24} y={S.rowTop - 22} fontSize={13} fontWeight={800} letterSpacing={1.2} fill={muted}>
+        SEGMENT · TYPICAL CYCLE
+      </text>
+      <text x={RC} y={S.rowTop - 22} fontSize={13} fontWeight={800} letterSpacing={1.2} fill={muted}>
+        WHAT THEY VALUE
+      </text>
+      {Array.from({ length: S.months / 3 + 1 }, (_, i) => i * 3).map((m) => (
+        <g key={m}>
+          <line
+            x1={monthX(m)}
+            x2={monthX(m)}
+            y1={S.rowTop - 12}
+            y2={S.rowTop + 3 * S.rowHeight + 2 * S.rowGap}
+            stroke={hairline}
+            strokeDasharray={m === 0 ? undefined : "3 5"}
+          />
+          <text x={monthX(m)} y={S.rowTop - 22} textAnchor="middle" fontSize={13} fontWeight={700} fill={muted}>
+            {m === 0 ? "0" : m === S.months ? `${m}+ mo` : `${m} mo`}
+          </text>
+        </g>
+      ))}
+      {data.segmentCycles.map((row, index) => {
+        const top = S.rowTop + index * (S.rowHeight + S.rowGap);
+        const barY = top + S.rowHeight / 2 - 15;
+        let elapsed = 0;
+        const end = row.months.reduce((a, b) => a + b, 0);
+        return (
+          <g key={row.segment}>
+            <rect x={M} y={top} width={R - M} height={S.rowHeight} rx={10} fill={panel} fillOpacity={0.85} />
+            <text x={M + 24} y={top + 34} fontSize={21} fontWeight={800} fill={ink}>
+              {row.segment}
+            </text>
+            <text x={M + 24} y={top + 58} fontSize={15} fontWeight={700} fill={primary}>
+              {row.cycle}
+            </text>
+            <text x={M + 24} y={top + 79} fontSize={13.5} fill={muted}>
+              {row.committee}
+            </text>
+            {row.tail ? (
+              <line
+                x1={monthX(end)}
+                x2={monthX(end + row.tail)}
+                y1={barY + 15}
+                y2={barY + 15}
+                stroke={stageColors.abx}
+                strokeWidth={3}
+                strokeDasharray="6 6"
+                strokeOpacity={0.7}
+              />
+            ) : null}
+            {data.stages.map((stage, i) => {
+              const x = monthX(elapsed);
+              const width = monthX(elapsed + row.months[i]) - x;
+              elapsed += row.months[i];
+              const fits = width >= stage.label.length * 7.4 + 16;
+              return (
+                <g key={stage.id}>
+                  <rect
+                    x={x}
+                    y={barY}
+                    width={width - (i < 2 ? 2 : 0)}
+                    height={30}
+                    rx={i === 0 || i === 2 ? 6 : 0}
+                    fill={stageColors[stage.id]}
+                  />
+                  {fits ? (
+                    <text
+                      x={x + width / 2}
+                      y={barY + 20}
+                      textAnchor="middle"
+                      fontSize={13}
+                      fontWeight={800}
+                      fill={onAccent}
+                    >
+                      {stage.label}
+                    </text>
+                  ) : null}
+                </g>
+              );
+            })}
+            <circle cx={monthX(end)} cy={barY + 15} r={9} fill={ink} stroke={canvas} strokeWidth={3} />
+            <line x1={RC - 20} x2={RC - 20} y1={top + 16} y2={top + S.rowHeight - 16} stroke={hairline} />
+            <text x={RC} y={top + 33} fontSize={16} fontWeight={800} fill={ink}>
+              {row.headline}
+            </text>
+            <Lines x={RC} y={top + 57} lines={row.lines} gap={21} fontSize={15} fill={body} textAnchor="start" />
+          </g>
+        );
+      })}
+
       {/* ---------- Buying group development ---------- */}
       <rect x={M} y={J.top} width={R - M} height={J.height} rx={10} fill={panel} />
       <Lines
@@ -511,8 +627,8 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
       })}
 
       {/* ---------- Footer ---------- */}
-      <line x1={M} x2={R} y1={1946} y2={1946} stroke={hairline} />
-      <text x={M} y={1980} fontSize={18} fontWeight={800} fill={ink}>
+      <line x1={M} x2={R} y1={2458} y2={2458} stroke={hairline} />
+      <text x={M} y={2492} fontSize={18} fontWeight={800} fill={ink}>
         Bank of the West (BMO)
         <tspan dx={18} fontWeight={400} fill={separator}>
           |
@@ -527,8 +643,8 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
           Enterprise Loans &amp; Business Development (“One Client &amp; One Desk”)
         </tspan>
       </text>
-      <rect x={R - 360} y={1973} width={52} height={3} rx={1.5} fill={`url(#${id("teal")})`} />
-      <text x={R} y={1980} textAnchor="end" fontSize={17} fill={body}>
+      <rect x={R - 360} y={2485} width={52} height={3} rx={1.5} fill={`url(#${id("teal")})`} />
+      <text x={R} y={2492} textAnchor="end" fontSize={17} fill={body}>
         Signals. Stakeholders. Pipeline.
       </text>
     </svg>
