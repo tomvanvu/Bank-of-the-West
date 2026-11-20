@@ -9,6 +9,7 @@ import sustainableAgAlt from "@/assets/ads/wsj-avalanche-sustainable-ag-alt.webp
 import seqSustainability from "@/assets/ads/wsj-avalanche-seq-sustainability.webp";
 import seqPlanting from "@/assets/ads/wsj-avalanche-seq-planting.webp";
 import seqTreasury from "@/assets/ads/wsj-avalanche-seq-treasury.webp";
+import originalSequence from "@/assets/ads/wsj-avalanche-original-sequence.webp";
 import novA from "@/assets/ads/wsj-avalanche-nov-a.webp";
 import novB from "@/assets/ads/wsj-avalanche-nov-b.webp";
 
@@ -39,6 +40,8 @@ export type AvalancheCreative = {
   alt: string;
   /** Animated first-frame sequence, shown as a wide strip. */
   sequence?: boolean;
+  /** Spans the full row of the sequence strip. */
+  full?: boolean;
 };
 
 export const avalanche = {
@@ -302,6 +305,17 @@ export const avalanche = {
       title: "In context on WSJ.com",
       caption: "Placement mock beside a WSJ Logistics Report article",
       alt: "Mock of a Wall Street Journal Logistics Report article page with the Positive Banking avalanche unit in the right rail.",
+    },
+    {
+      id: "seq-original",
+      src: originalSequence,
+      width: 1800,
+      height: 616,
+      title: "Original ad sequence · Cigarettes / Windmills → What on Earth",
+      caption: "The brand animation the avalanche grew from: “When your business puts its money in the bank… it doesn’t just sit there. What on earth is your bank financing? Learn about what we do and don’t finance.” Shown beside the native avalanche reveal it fed.",
+      alt: "Four animated brand frames: a cigarette with “When your business puts its money in the bank”, the cigarette with “It doesn’t just sit there”, a wind turbine with “What on earth is your bank financing?”, and the Bank of the West logo with “Learn about what we do and don’t finance. Connect with us.” A fifth panel shows the native avalanche with What on Earth video, B Corps and Playing with Paint stories around the brand frame.",
+      sequence: true,
+      full: true,
     },
     {
       id: "seq-treasury",

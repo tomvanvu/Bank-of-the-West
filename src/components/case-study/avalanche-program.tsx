@@ -246,7 +246,7 @@ export function AvalancheProgram() {
           {avalanche.creatives
             .filter((c) => c.sequence)
             .map((c) => (
-              <li key={c.id}>
+              <li key={c.id} className={cn(c.full && "is-full")}>
                 <button type="button" onClick={() => setOpenId(c.id)} aria-haspopup="dialog" aria-label={`View larger: ${c.title}`}>
                   <img src={c.src} width={c.width} height={c.height} alt={c.alt} loading="lazy" decoding="async" />
                   <span className="ads-zoom" aria-hidden>
