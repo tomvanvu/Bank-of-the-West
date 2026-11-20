@@ -1583,7 +1583,7 @@ a:focus-visible,summary:focus-visible {
 /* gallery */
 .aval-gallery {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 16px;
   align-items: start;
 }

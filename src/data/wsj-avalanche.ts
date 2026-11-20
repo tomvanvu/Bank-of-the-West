@@ -1,16 +1,13 @@
 import positive1 from "@/assets/ads/wsj-avalanche-positive-1.webp";
-import positive1Alt from "@/assets/ads/wsj-avalanche-positive-1-alt.webp";
 import positive2 from "@/assets/ads/wsj-avalanche-positive-2.webp";
 import treasury from "@/assets/ads/wsj-avalanche-treasury.webp";
 import inContext from "@/assets/ads/wsj-avalanche-in-context.webp";
 import storyboard from "@/assets/ads/wsj-avalanche-treasury-storyboard.webp";
 import sustainableAg from "@/assets/ads/wsj-avalanche-sustainable-ag.webp";
-import sustainableAgAlt from "@/assets/ads/wsj-avalanche-sustainable-ag-alt.webp";
 import seqSustainability from "@/assets/ads/wsj-avalanche-seq-sustainability.webp";
 import seqPlanting from "@/assets/ads/wsj-avalanche-seq-planting.webp";
 import seqTreasury from "@/assets/ads/wsj-avalanche-seq-treasury.webp";
 import originalSequence from "@/assets/ads/wsj-avalanche-original-sequence.webp";
-import novA from "@/assets/ads/wsj-avalanche-nov-a.webp";
 import novB from "@/assets/ads/wsj-avalanche-nov-b.webp";
 
 export type DestinationId = "woe" | "mm" | "perspectives" | "treasury-now" | "brand-lp" | "tbd";
@@ -235,15 +232,6 @@ export const avalanche = {
       alt: "WSJ avalanche unit: “What on Earth is your company’s bank financing? Watch the video”, “Four reasons B Corps are the business model of the moment. Read the article”, Bank of the West brand frame “Learn about what we do and don’t finance. Connect with us”, and “Playing with paint to save the planet. Read the article.”",
     },
     {
-      id: "positive-1-alt",
-      src: positive1Alt,
-      width: 600,
-      height: 1100,
-      title: "Positive Banking 1 · alt video",
-      caption: "Same stack, alternate video spokesperson",
-      alt: "WSJ avalanche unit, alternate version with a different video spokesperson: What on Earth video, B Corps article, brand frame and Playing with Paint article.",
-    },
-    {
       id: "positive-2",
       src: positive2,
       width: 600,
@@ -271,30 +259,12 @@ export const avalanche = {
       alt: "WSJ avalanche unit: “Regenerative agriculture: soil advocacy comes of age. Read article”, “6 ways sustainability is reshaping the business of food. Read article”, brand frame “Sustainability is our business. Learn more”, and “A techie rethinks the salad model. Read article.”",
     },
     {
-      id: "sustainable-ag-alt",
-      src: sustainableAgAlt,
-      width: 600,
-      height: 1100,
-      title: "Sustainable Agriculture · alt brand frame",
-      caption: "“Planting the seeds for sustainable agriculture” with Connect with us",
-      alt: "WSJ avalanche unit with the same three agriculture articles and the brand frame “Planting the seeds for sustainable agriculture. Connect with us.”",
-    },
-    {
-      id: "nov-a",
-      src: novA,
-      width: 600,
-      height: 1100,
-      title: "Avalanche #4 · Treasury × Climate",
-      caption: "November 2021, version 1: climate crisis, remote work, 6 factors transforming treasury",
-      alt: "WSJ avalanche unit: “The climate crisis can’t be solved without banks. Find out why. Discover insights”, “Remote work is here to stay. Is treasury prepared? Read article”, brand frame “Treasury solutions built for the new normal. Learn more”, and “Do you know the 6 factors transforming treasury management? Read article.”",
-    },
-    {
       id: "nov-b",
       src: novB,
       width: 600,
       height: 1100,
-      title: "Avalanche #4 · Treasury × Climate, rev. 2",
-      caption: "November 2021, version 2: 6 factors moved up as an infographic, remote work closes the stack",
+      title: "Avalanche #4 · Treasury × Climate",
+      caption: "November 2021: climate crisis, 6 factors transforming treasury infographic, remote work",
       alt: "WSJ avalanche unit: “The climate crisis can’t be solved without banks. Find out why. Discover insights”, “Do you know the 6 factors transforming treasury management? View infographic”, brand frame “Treasury solutions built for the new normal. Learn more”, and “Remote work is here to stay. Is treasury prepared? Read article.”",
     },
     {
