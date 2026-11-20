@@ -201,7 +201,7 @@ export const avalanche = {
     flow: {
       entries: ["Article stream (targeted)", "Search", "Native in-stream module", "Forbes.com brand homepage"],
       hub: "Bank of the West content on Forbes.com",
-      exit: "Ad unit drives to Bank of the West’s homepage",
+      exit: "Ad unit drives to Bank of the West’s landing page or homepage",
     },
     schedule: [
       { month: "Jul", story: "Augustin byline: the greening of banks", creative: "What on Earth (cigarette / windmill)" },

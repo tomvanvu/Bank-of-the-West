@@ -100,7 +100,7 @@ export function AdShowcase() {
                 <span className="ads-segment-head">
                   <span className="ads-segment-label">{segment.label}</span>
                   <span className="ads-segment-count">
-                    {count} ads{active ? " · showing" : ""}
+                    {count} sample ads{active ? " · showing" : ""}
                   </span>
                 </span>
                 <span className="ads-segment-program">{segment.program}</span>
@@ -138,7 +138,7 @@ export function AdShowcase() {
         </div>
         <div className="ads-nav">
           <span className="ads-count" aria-live="polite">
-            {ads.length} ads
+            {ads.length} sample ads
           </span>
           <Button variant="outline" size="icon" aria-label="Previous ads" disabled={edges.start} onClick={() => scrollByPage(-1)}>
             <ChevronLeft aria-hidden />
