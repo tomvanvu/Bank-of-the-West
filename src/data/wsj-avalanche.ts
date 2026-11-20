@@ -177,7 +177,7 @@ export const avalanche = {
     src: storyboard,
     width: 1880,
     height: 250,
-    heading: "Banner #2, introducing TreasuryNow reinforced with brand",
+    heading: "Introducing TreasuryNow reinforced with brand (animated series)",
     copy:
       "Rather than commission a new treasury design, we resized an existing animated 300×250 to the 300×600 avalanche: “A new treasury platform so smart… it cuts the learning curve.”",
     alt: "Six animation frames: “A new treasury platform so smart”, a rising and falling curve, “It cuts the learning curve” with scissors, the Bank of the West logo, and an end frame reading “See how we’re transforming treasury management. Learn more.”",
