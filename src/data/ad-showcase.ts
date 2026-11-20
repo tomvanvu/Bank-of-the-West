@@ -47,7 +47,8 @@ export type AdSegment = {
   program: string;
   audience: string;
   channels: string;
-  stats: { value: string; label: string }[];
+  /** `statement` renders the value as a full-width title instead of a number. */
+  stats: { value: string; label: string; statement?: boolean }[];
   source: string;
 };
 
@@ -97,7 +98,11 @@ export const adShowcase = {
       audience: "High-net-worth owners, entrepreneurs and SME/CCB ABM lists, retargeted with content.",
       channels: "Meta · Instagram · LinkedIn · Bidtellect native",
       stats: [
-        { value: "$101.8K", label: "committed social & native, Feb – Jul" },
+        {
+          value: "Coalescing Brand Affinities × Trust × Wealth × Owners × Executives",
+          label: "one wealth story that turns brand affinity into trust with business owners and executives",
+          statement: true,
+        },
         { value: "55 / 20 / 25", label: "% Meta / LinkedIn / Bidtellect" },
         { value: "A/B", label: "copy versions in every flight" },
       ],

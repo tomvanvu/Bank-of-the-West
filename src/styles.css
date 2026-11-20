@@ -1642,3 +1642,13 @@ a:focus-visible,summary:focus-visible {
   .aval-matrix-row { grid-template-columns: 1fr; }
   .aval-viewer-stage { padding: 12px; }
 }
+.ads-segment-stats > span.ads-stat-statement {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+.ads-stat-statement strong {
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.35;
+  text-wrap: balance;
+}

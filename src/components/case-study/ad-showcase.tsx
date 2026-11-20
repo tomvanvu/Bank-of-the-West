@@ -107,7 +107,7 @@ export function AdShowcase() {
                 <span className="ads-segment-audience">{segment.audience}</span>
                 <span className="ads-segment-stats">
                   {segment.stats.map((stat) => (
-                    <span key={stat.label}>
+                    <span key={stat.label} className={cn(stat.statement && "ads-stat-statement")}>
                       <strong>{stat.value}</strong>
                       {stat.label}
                     </span>
