@@ -1257,7 +1257,7 @@ a:focus-visible,summary:focus-visible {
   --dest-woe: #75dac4;
   --dest-mm: #85c4ff;
   --dest-perspectives: #c2b1f8;
-  --dest-connect: #f2c879;
+  --dest-treasury-now: #f2c879;
   --dest-tbd: oklch(55% .005 270);
   border-top: 1px solid var(--border);
   padding-block: 48px 40px;
@@ -1265,7 +1265,7 @@ a:focus-visible,summary:focus-visible {
 .aval [data-dest="woe"] { --dest: var(--dest-woe); }
 .aval [data-dest="mm"] { --dest: var(--dest-mm); }
 .aval [data-dest="perspectives"] { --dest: var(--dest-perspectives); }
-.aval [data-dest="connect"] { --dest: var(--dest-connect); }
+.aval [data-dest="treasury-now"] { --dest: var(--dest-treasury-now); }
 .aval [data-dest="tbd"] { --dest: var(--dest-tbd); }
 .aval-intro { max-width: 880px; }
 .aval-title {

@@ -5,7 +5,7 @@ import treasury from "@/assets/ads/wsj-avalanche-treasury.webp";
 import inContext from "@/assets/ads/wsj-avalanche-in-context.webp";
 import storyboard from "@/assets/ads/wsj-avalanche-treasury-storyboard.webp";
 
-export type DestinationId = "woe" | "mm" | "perspectives" | "connect" | "tbd";
+export type DestinationId = "woe" | "mm" | "perspectives" | "treasury-now" | "tbd";
 
 export type AvalancheSlot = { label: string; destination: DestinationId };
 
@@ -77,9 +77,9 @@ export const avalanche = {
 
   destinations: [
     { id: "woe", label: "What on Earth page" },
-    { id: "mm", label: "M&M content hub" },
+    { id: "mm", label: "Means & Matter content hub" },
     { id: "perspectives", label: "Perspectives" },
-    { id: "connect", label: "Connect with us" },
+    { id: "treasury-now", label: "Treasury Now page" },
     { id: "tbd", label: "Brand ad in production" },
   ] satisfies { id: DestinationId; label: string }[],
 
@@ -128,7 +128,7 @@ export const avalanche = {
       goLive: "Sep 2021",
       creative: "treasury",
       slots: [
-        { label: "Treasury solutions built for the new normal", destination: "connect" },
+        { label: "Treasury solutions built for the new normal", destination: "treasury-now" },
         { label: "CFO journeys", destination: "perspectives" },
         { label: "Journeys to treasury", destination: "perspectives" },
         { label: "Banking without borders", destination: "perspectives" },
