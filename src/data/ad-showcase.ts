@@ -54,6 +54,7 @@ import sbwVillageVetFacebook from "@/assets/ads/sbw-village-vet-facebook.webp";
 import sbwVillageVetInstagram from "@/assets/ads/sbw-village-vet-instagram.webp";
 import sbwVillageVetStory from "@/assets/ads/sbw-village-vet-story.webp";
 import sbwPerspectivesHub from "@/assets/ads/sbw-perspectives-hub.webp";
+import displayClimateBanks300x250 from "@/assets/ads/display-climate-banks-300x250.webp";
 import msGetFundedFast from "@/assets/ads/ms-get-funded-fast.webp";
 import msSellItTodayGetPaid from "@/assets/ads/ms-sell-it-today-get-paid.webp";
 import msSellItTodayVideo from "@/assets/ads/ms-sell-it-today-video.webp";
@@ -205,6 +206,20 @@ export const adShowcase = {
       flight: 'Jan – Feb 2023',
       insight: 'Wine byliner for ABM CCB food & agri accounts: “Four Ways Wineries Will Grow in 2023.”',
       alt: 'Bank of the West Facebook ad: Wine’s Distribution Dilemma and New Paths to Growth, an illustrated couple toasting beside a winding road of wine bottles.',
+    },
+    {
+      id: "display-climate-banks-300x250",
+      segment: "upmarket",
+      src: displayClimateBanks300x250,
+      width: 600,
+      height: 500,
+      campaign: "Sustainable finance · Augustin byline",
+      headline: "We Can’t Solve the Climate Crisis Without Banks.",
+      platform: "Programmatic display",
+      format: "300×250 medium rectangle (2× retina)",
+      flight: "2021",
+      insight: "The 300×250 is the most widely available display size; the 2× file keeps it sharp on high-density screens.",
+      alt: "Bank of the West 300×250 display ad: We Can’t Solve the Climate Crisis Without Banks. Read the article, with a young professional in a suit walking down a tree-lined city street.",
     },
     {
       id: "forbes-climate-leaderboard",
