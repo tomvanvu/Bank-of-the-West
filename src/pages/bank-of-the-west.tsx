@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { AdShowcase } from "@/components/case-study/ad-showcase";
 import { AbxDiagram } from "@/components/case-study/abx-diagram";
+import { AvalancheProgram } from "@/components/case-study/avalanche-program";
 import { BuyingCommittee } from "@/components/case-study/buying-committee";
 import { CaseMetrics } from "@/components/case-study/case-metrics";
 import { MoreSelectedWork } from "@/components/case-study/more-selected-work";
@@ -44,6 +45,7 @@ export function BankOfTheWestPage() {
         <BuyingCommittee />
         <AbxDiagram />
         <AdShowcase />
+        <AvalancheProgram />
         <MoreSelectedWork items={moreSelectedWork} />
       </main>
       <SiteFooter />
