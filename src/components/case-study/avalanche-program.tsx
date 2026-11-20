@@ -224,7 +224,7 @@ export function AvalancheProgram() {
 
       {/* Creative gallery */}
       <div className="aval-block">
-        <h3 className="aval-heading">The units as produced</h3>
+        <h3 className="aval-heading">Sample Customized Media</h3>
         <ul className="aval-gallery">
           {avalanche.creatives.map((c) => (
             <li key={c.id} className={cn(c.width > c.height && "is-wide")}>
