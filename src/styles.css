@@ -1334,7 +1334,7 @@ a:focus-visible,summary:focus-visible {
 .aval-blend {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 40px;
 }
 .aval-blend li {
   position: relative;
@@ -1355,19 +1355,19 @@ a:focus-visible,summary:focus-visible {
 .aval-blend p { color: var(--muted-foreground); font-size: 13px; line-height: 1.6; margin-top: 6px; }
 .aval-blend-op {
   position: absolute;
-  left: -16px;
+  left: -20px;
   top: 50%;
   translate: -50% -50%;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 40px;
+  height: 40px;
   color: var(--primary);
   background: var(--background);
   border-radius: 50%;
   z-index: 1;
 }
-.aval-blend-op svg { width: 18px; height: 18px; }
+.aval-blend-op svg { width: 34px; height: 34px; stroke-width: 2.75; }
 
 /* diagram */
 .aval-diagram {
@@ -1626,9 +1626,9 @@ a:focus-visible,summary:focus-visible {
 @media (max-width: 900px) {
   .aval-audience,
   .aval-blend { grid-template-columns: 1fr; }
-  .aval-blend { gap: 28px; justify-items: center; }
+  .aval-blend { gap: 44px; justify-items: center; }
   .aval-blend li { width: min(100%, 440px); aspect-ratio: 2 / 1; padding: 18px 36px; }
-  .aval-blend-op { left: 50%; top: -14px; }
+  .aval-blend-op { left: 50%; top: -22px; }
   .aval-matrix-head { display: none; }
   .aval-matrix { gap: 14px; }
   .aval-matrix-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
