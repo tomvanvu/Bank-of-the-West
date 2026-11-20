@@ -116,7 +116,7 @@ export const adShowcase = {
       channels: "Meta · Instagram · Google Discovery · Search · Forbes BrandVoice",
       stats: [
         { value: "3,383", label: "Merchant Services lead forms vs. a goal of 886" },
-        { value: "$1,189", label: "cost per checking account open vs. $1,750 goal" },
+        { value: "0.68×", label: "cost per business checking account open vs. goal (32% under target)" },
         { value: "4", label: "optimized flight phases, Jan – Dec 2022" },
       ],
       source: "FY22 SME Phase 1 – 3 wrap-up report",
