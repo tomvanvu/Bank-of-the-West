@@ -1258,6 +1258,7 @@ a:focus-visible,summary:focus-visible {
   --dest-mm: #85c4ff;
   --dest-perspectives: #c2b1f8;
   --dest-treasury-now: #f2c879;
+  --dest-brand-lp: #f59fb0;
   --dest-tbd: oklch(55% .005 270);
   border-top: 1px solid var(--border);
   padding-block: 48px 40px;
@@ -1266,6 +1267,7 @@ a:focus-visible,summary:focus-visible {
 .aval [data-dest="mm"] { --dest: var(--dest-mm); }
 .aval [data-dest="perspectives"] { --dest: var(--dest-perspectives); }
 .aval [data-dest="treasury-now"] { --dest: var(--dest-treasury-now); }
+.aval [data-dest="brand-lp"] { --dest: var(--dest-brand-lp); }
 .aval [data-dest="tbd"] { --dest: var(--dest-tbd); }
 .aval-intro { max-width: 880px; }
 .aval-title {
@@ -1581,7 +1583,7 @@ a:focus-visible,summary:focus-visible {
 /* gallery */
 .aval-gallery {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 2fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
   align-items: start;
 }
@@ -1599,6 +1601,9 @@ a:focus-visible,summary:focus-visible {
 .aval-gallery button:hover .ads-zoom,
 .aval-gallery button:focus-visible .ads-zoom { opacity: 1; }
 .aval-gallery button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.aval-gallery .is-wide { grid-column: span 2; }
+.aval-seq-label { margin-top: 32px; }
+.aval-gallery.aval-sequences { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .aval-gallery h4 { margin-top: 10px; font-size: 14px; font-weight: 700; }
 .aval-gallery p { color: var(--muted-foreground); font-size: 12.5px; line-height: 1.5; margin-top: 2px; }
 .aval-viewer-stage {
@@ -1619,8 +1624,9 @@ a:focus-visible,summary:focus-visible {
 @media (max-width: 1100px) {
   .aval-diagram-grid { grid-template-columns: 1fr; }
   .aval-anatomy { max-width: 260px; }
-  .aval-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .aval-gallery .is-wide { grid-column: 1 / -1; }
+  .aval-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .aval-gallery .is-wide { grid-column: span 3; }
+  .aval-gallery.aval-sequences { grid-template-columns: 1fr; }
   .aval-forbes { grid-template-columns: 1fr; }
 }
 @media (max-width: 900px) {
@@ -1639,6 +1645,7 @@ a:focus-visible,summary:focus-visible {
   .aval-flow { grid-template-columns: 1fr; justify-items: stretch; }
   .aval-flow-arrow { justify-self: center; rotate: 90deg; }
   .aval-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aval-gallery .is-wide { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .aval-title { font-size: 25px; }

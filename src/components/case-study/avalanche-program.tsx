@@ -226,18 +226,37 @@ export function AvalancheProgram() {
       <div className="aval-block">
         <h3 className="aval-heading">Sample Customized Media</h3>
         <ul className="aval-gallery">
-          {avalanche.creatives.map((c) => (
-            <li key={c.id} className={cn(c.width > c.height && "is-wide")}>
-              <button type="button" onClick={() => setOpenId(c.id)} aria-haspopup="dialog" aria-label={`View larger: ${c.title}`}>
-                <img src={c.src} width={c.width} height={c.height} alt={c.alt} loading="lazy" decoding="async" />
-                <span className="ads-zoom" aria-hidden>
-                  <Maximize2 />
-                </span>
-              </button>
-              <h4>{c.title}</h4>
-              <p>{c.caption}</p>
-            </li>
-          ))}
+          {avalanche.creatives
+            .filter((c) => !c.sequence)
+            .map((c) => (
+              <li key={c.id} className={cn(c.width > c.height && "is-wide")}>
+                <button type="button" onClick={() => setOpenId(c.id)} aria-haspopup="dialog" aria-label={`View larger: ${c.title}`}>
+                  <img src={c.src} width={c.width} height={c.height} alt={c.alt} loading="lazy" decoding="async" />
+                  <span className="ads-zoom" aria-hidden>
+                    <Maximize2 />
+                  </span>
+                </button>
+                <h4>{c.title}</h4>
+                <p>{c.caption}</p>
+              </li>
+            ))}
+        </ul>
+        <p className="aval-label aval-seq-label">Animated first-frame sequences · 300×600</p>
+        <ul className="aval-gallery aval-sequences">
+          {avalanche.creatives
+            .filter((c) => c.sequence)
+            .map((c) => (
+              <li key={c.id}>
+                <button type="button" onClick={() => setOpenId(c.id)} aria-haspopup="dialog" aria-label={`View larger: ${c.title}`}>
+                  <img src={c.src} width={c.width} height={c.height} alt={c.alt} loading="lazy" decoding="async" />
+                  <span className="ads-zoom" aria-hidden>
+                    <Maximize2 />
+                  </span>
+                </button>
+                <h4>{c.title}</h4>
+                <p>{c.caption}</p>
+              </li>
+            ))}
         </ul>
         <p className="ads-note">Source: {avalanche.source}</p>
       </div>

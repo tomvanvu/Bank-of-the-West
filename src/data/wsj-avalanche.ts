@@ -4,8 +4,13 @@ import positive2 from "@/assets/ads/wsj-avalanche-positive-2.webp";
 import treasury from "@/assets/ads/wsj-avalanche-treasury.webp";
 import inContext from "@/assets/ads/wsj-avalanche-in-context.webp";
 import storyboard from "@/assets/ads/wsj-avalanche-treasury-storyboard.webp";
+import sustainableAg from "@/assets/ads/wsj-avalanche-sustainable-ag.webp";
+import sustainableAgAlt from "@/assets/ads/wsj-avalanche-sustainable-ag-alt.webp";
+import seqSustainability from "@/assets/ads/wsj-avalanche-seq-sustainability.webp";
+import seqPlanting from "@/assets/ads/wsj-avalanche-seq-planting.webp";
+import seqTreasury from "@/assets/ads/wsj-avalanche-seq-treasury.webp";
 
-export type DestinationId = "woe" | "mm" | "perspectives" | "treasury-now" | "tbd";
+export type DestinationId = "woe" | "mm" | "perspectives" | "treasury-now" | "brand-lp" | "tbd";
 
 export type AvalancheSlot = { label: string; destination: DestinationId };
 
@@ -30,6 +35,8 @@ export type AvalancheCreative = {
   title: string;
   caption: string;
   alt: string;
+  /** Animated first-frame sequence, shown as a wide strip. */
+  sequence?: boolean;
 };
 
 export const avalanche = {
@@ -80,6 +87,7 @@ export const avalanche = {
     { id: "mm", label: "Means & Matter content hub" },
     { id: "perspectives", label: "Perspectives" },
     { id: "treasury-now", label: "Treasury Now page" },
+    { id: "brand-lp", label: "Brand landing page" },
     { id: "tbd", label: "Brand ad in production" },
   ] satisfies { id: DestinationId; label: string }[],
 
@@ -155,13 +163,14 @@ export const avalanche = {
       name: "Sustainable Agriculture",
       theme: "Food & agri",
       lob: "SME / CCB",
-      banner: "Banner #3 · alt back frame",
+      banner: "Banner #3 · WSJ Avalanche #3",
       goLive: "Oct 2021",
+      creative: "sustainable-ag",
       slots: [
-        { label: "Brand ad", destination: "tbd" },
-        { label: "5 trends in sustainable agriculture", destination: "mm" },
-        { label: "BrightFarms profile", destination: "mm" },
-        { label: "Farming While Female", destination: "mm" },
+        { label: "Sustainability is our business / Planting the seeds for sustainable agriculture", destination: "brand-lp" },
+        { label: "Regenerative agriculture: soil advocacy comes of age", destination: "mm" },
+        { label: "6 ways sustainability is reshaping the business of food", destination: "mm" },
+        { label: "A techie rethinks the salad model", destination: "mm" },
       ],
     },
   ] satisfies AvalancheTheme[],
@@ -248,6 +257,24 @@ export const avalanche = {
       alt: "WSJ avalanche unit: “Treasury consolidation. Treasury on demand. Find the right path for you. Discover insights”, “Remote work is here to stay. Is treasury prepared? Read article”, brand frame “Treasury solutions built for the new normal. Connect with us”, and “Are you navigating emerging treasury trends? Take the quiz.”",
     },
     {
+      id: "sustainable-ag",
+      src: sustainableAg,
+      width: 600,
+      height: 1100,
+      title: "Sustainable Agriculture",
+      caption: "Regenerative agriculture, the business of food, rethinking the salad model",
+      alt: "WSJ avalanche unit: “Regenerative agriculture: soil advocacy comes of age. Read article”, “6 ways sustainability is reshaping the business of food. Read article”, brand frame “Sustainability is our business. Learn more”, and “A techie rethinks the salad model. Read article.”",
+    },
+    {
+      id: "sustainable-ag-alt",
+      src: sustainableAgAlt,
+      width: 600,
+      height: 1100,
+      title: "Sustainable Agriculture · alt brand frame",
+      caption: "“Planting the seeds for sustainable agriculture” with Connect with us",
+      alt: "WSJ avalanche unit with the same three agriculture articles and the brand frame “Planting the seeds for sustainable agriculture. Connect with us.”",
+    },
+    {
       id: "in-context",
       src: inContext,
       width: 1200,
@@ -256,7 +283,37 @@ export const avalanche = {
       caption: "Placement mock beside a WSJ Logistics Report article",
       alt: "Mock of a Wall Street Journal Logistics Report article page with the Positive Banking avalanche unit in the right rail.",
     },
+    {
+      id: "seq-treasury",
+      src: seqTreasury,
+      width: 1242,
+      height: 550,
+      title: "Treasury Solutions · animated reveal",
+      caption: "WSJ Avalanche #2, first-frame sequence: “Treasury solutions built for the new normal”",
+      alt: "Four animation frames: a green frame draws in, then “Treasury solutions built for the new normal” types in, ending with a Connect with us button.",
+      sequence: true,
+    },
+    {
+      id: "seq-sustainability",
+      src: seqSustainability,
+      width: 1242,
+      height: 550,
+      title: "Sustainability is our business · animated reveal",
+      caption: "WSJ Avalanche #3, first-frame sequence ending on Learn more",
+      alt: "Four animation frames: a green frame draws in, then “Sustainability is our business” types in, ending with a Learn more button.",
+      sequence: true,
+    },
+    {
+      id: "seq-planting",
+      src: seqPlanting,
+      width: 1242,
+      height: 550,
+      title: "Planting the seeds · animated reveal",
+      caption: "WSJ Avalanche #3 alternate, ending on Connect with us",
+      alt: "Four animation frames: a green frame draws in, then “Planting the seeds for sustainable agriculture” types in, ending with a Connect with us button.",
+      sequence: true,
+    },
   ] satisfies AvalancheCreative[],
 
-  source: "FY21 B2B Plan & Banner Needs, High Impact track (Forbes & WSJ); WSJ Digital Avalanche Ad R1 and production files, 2021.",
+  source: "FY21 B2B Plan & Banner Needs, High Impact track (Forbes & WSJ); WSJ Digital Avalanche #1–#3 production files and reveal decks, Aug–Sep 2021.",
 };
