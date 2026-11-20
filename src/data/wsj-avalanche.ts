@@ -63,15 +63,15 @@ export const avalanche = {
   },
 
   blend: {
-    heading: "Campaign strategy blend: advancing FY20’s success into FY21",
+    heading: "Campaign strategy blend with high touch: advancing FY20’s success into FY21 by layering in Forbes, WSJ and Business Insider",
     steps: [
-      { title: "Always-on design", copy: "Consistent coverage of Bank of the West’s content, refreshed through the year." },
+      { title: "Always-on design", copy: "Consistent, refreshed coverage of Bank of the West content all year." },
       {
         title: "High-visibility moments",
-        copy: "Expertise in sustainable finance and diversity in business, in trusted, premium editorial read daily by the audience.",
+        copy: "Sustainable-finance and diversity expertise in Forbes, WSJ and Business Insider: trusted, premium editorial the audience reads daily.",
         highlight: true,
       },
-      { title: "Multi-dimensional approach", copy: "Evergreen presence plus premium placements give the key audience extensive coverage." },
+      { title: "Multi-dimensional approach", copy: "Evergreen presence plus premium placements for extensive coverage of the key audience." },
     ],
   },
 

@@ -1338,9 +1338,12 @@ a:focus-visible,summary:focus-visible {
 }
 .aval-blend li {
   position: relative;
-  padding: 20px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: 24px 44px;
   border: 1px solid var(--border);
-  border-radius: 999px / 60px;
+  border-radius: 50%;
   background: var(--card);
   text-align: center;
 }
@@ -1623,7 +1626,8 @@ a:focus-visible,summary:focus-visible {
 @media (max-width: 900px) {
   .aval-audience,
   .aval-blend { grid-template-columns: 1fr; }
-  .aval-blend { gap: 28px; }
+  .aval-blend { gap: 28px; justify-items: center; }
+  .aval-blend li { width: min(100%, 440px); aspect-ratio: 2 / 1; padding: 18px 36px; }
   .aval-blend-op { left: 50%; top: -14px; }
   .aval-matrix-head { display: none; }
   .aval-matrix { gap: 14px; }
