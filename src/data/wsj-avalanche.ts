@@ -63,7 +63,7 @@ export const avalanche = {
   },
 
   blend: {
-    heading: "Campaign strategy blend with high touch: advancing FY20’s success into FY21 by layering in Forbes, WSJ and Business Insider",
+    heading: "High-touch strategy blend: scaling FY20’s wins into FY21 with Forbes, WSJ and Business Insider",
     steps: [
       { title: "Always-on design", copy: "Consistent, refreshed coverage of Bank of the West content all year." },
       {
