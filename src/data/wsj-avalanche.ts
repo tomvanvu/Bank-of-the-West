@@ -9,6 +9,8 @@ import sustainableAgAlt from "@/assets/ads/wsj-avalanche-sustainable-ag-alt.webp
 import seqSustainability from "@/assets/ads/wsj-avalanche-seq-sustainability.webp";
 import seqPlanting from "@/assets/ads/wsj-avalanche-seq-planting.webp";
 import seqTreasury from "@/assets/ads/wsj-avalanche-seq-treasury.webp";
+import novA from "@/assets/ads/wsj-avalanche-nov-a.webp";
+import novB from "@/assets/ads/wsj-avalanche-nov-b.webp";
 
 export type DestinationId = "woe" | "mm" | "perspectives" | "treasury-now" | "brand-lp" | "tbd";
 
@@ -275,6 +277,24 @@ export const avalanche = {
       alt: "WSJ avalanche unit with the same three agriculture articles and the brand frame “Planting the seeds for sustainable agriculture. Connect with us.”",
     },
     {
+      id: "nov-a",
+      src: novA,
+      width: 600,
+      height: 1100,
+      title: "Avalanche #4 · Treasury × Climate",
+      caption: "November 2021, version 1: climate crisis, remote work, 6 factors transforming treasury",
+      alt: "WSJ avalanche unit: “The climate crisis can’t be solved without banks. Find out why. Discover insights”, “Remote work is here to stay. Is treasury prepared? Read article”, brand frame “Treasury solutions built for the new normal. Learn more”, and “Do you know the 6 factors transforming treasury management? Read article.”",
+    },
+    {
+      id: "nov-b",
+      src: novB,
+      width: 600,
+      height: 1100,
+      title: "Avalanche #4 · Treasury × Climate, rev. 2",
+      caption: "November 2021, version 2: 6 factors moved up as an infographic, remote work closes the stack",
+      alt: "WSJ avalanche unit: “The climate crisis can’t be solved without banks. Find out why. Discover insights”, “Do you know the 6 factors transforming treasury management? View infographic”, brand frame “Treasury solutions built for the new normal. Learn more”, and “Remote work is here to stay. Is treasury prepared? Read article.”",
+    },
+    {
       id: "in-context",
       src: inContext,
       width: 1200,
@@ -315,5 +335,5 @@ export const avalanche = {
     },
   ] satisfies AvalancheCreative[],
 
-  source: "FY21 B2B Plan & Banner Needs, High Impact track (Forbes & WSJ); WSJ Digital Avalanche #1–#3 production files and reveal decks, Aug–Sep 2021.",
+  source: "FY21 B2B Plan & Banner Needs, High Impact track (Forbes & WSJ); WSJ Digital Avalanche #1–#4 production files and reveal decks, Aug–Nov 2021.",
 };
