@@ -1,0 +1,116 @@
+import { ArrowDown, ArrowRight, RefreshCw } from "lucide-react";
+
+import { audienceGrid } from "@/data/audience-grid";
+
+export function AudienceGrid() {
+  const { stages, profiles, convergence, restructure } = audienceGrid;
+
+  return (
+    <section className="aud" aria-labelledby="aud-title">
+      <div className="aud-intro">
+        <p className="eyebrow">{audienceGrid.eyebrow}</p>
+        <h2 id="aud-title" className="aud-title">
+          {audienceGrid.title}
+        </h2>
+        <p className="aud-subtitle">{audienceGrid.subtitle}</p>
+        <p className="aud-copy">{audienceGrid.copy}</p>
+      </div>
+
+      <div className="aud-grid" role="table" aria-label="Audience profiles across the ABM decision flow">
+        <div className="aud-row aud-head" role="row">
+          <span className="aud-corner" role="columnheader">
+            Audience profile
+          </span>
+          {stages.map((stage, i) => (
+            <span key={stage.id} className="aud-stage" role="columnheader">
+              <small>{stage.step}</small>
+              <strong>{stage.label}</strong>
+              <em>{stage.note}</em>
+              {i < stages.length - 1 ? <ArrowRight className="aud-stage-arrow" aria-hidden /> : null}
+            </span>
+          ))}
+        </div>
+        {profiles.map((profile) => (
+          <div key={profile.id} className="aud-row" role="row" data-profile={profile.segment}>
+            <div className="aud-profile" role="rowheader">
+              <small>{profile.lob}</small>
+              <strong>{profile.label}</strong>
+              <span>{profile.who}</span>
+            </div>
+            {stages.map((stage) => (
+              <div key={stage.id} className="aud-cell" role="cell" data-stage={stage.id}>
+                <span className="aud-cell-label">{stage.label}</span>
+                <ul>
+                  {profile.cells[stage.id].map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <figure className="aud-converge">
+        <h3 className="aud-heading">{convergence.heading}</h3>
+        <div className="aud-converge-flow">
+          <div className="aud-inputs">
+            <div className="aud-input">
+              <p className="aud-label">{convergence.human.label}</p>
+              <ul className="aud-chips">
+                {convergence.human.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="aud-input">
+              <p className="aud-label">{convergence.themes.label}</p>
+              <ul className="aud-themes">
+                {convergence.themes.items.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{item.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <ArrowRight className="aud-flow-arrow" aria-hidden />
+          <div className="aud-core">
+            <strong>{convergence.core.label}</strong>
+            <span>{convergence.core.detail}</span>
+          </div>
+          <ArrowRight className="aud-flow-arrow" aria-hidden />
+          <div className="aud-outcome">
+            <strong>{convergence.outcome.label}</strong>
+            <span>{convergence.outcome.detail}</span>
+            <p className="aud-loop">
+              <RefreshCw aria-hidden /> {convergence.loop}
+            </p>
+          </div>
+        </div>
+      </figure>
+
+      <div className="aud-restructure">
+        <h3 className="aud-heading">{restructure.heading}</h3>
+        <div className="aud-restructure-flow">
+          <ol aria-label="FY22 campaigns">
+            <li className="aud-year">FY22</li>
+            {restructure.before.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ol>
+          <ArrowDown className="aud-restructure-arrow" aria-hidden />
+          <ol aria-label="FY23 campaigns" className="is-new">
+            <li className="aud-year">FY23</li>
+            {restructure.after.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ol>
+        </div>
+        <p className="aud-muted">{restructure.note}</p>
+      </div>
+      <p className="ads-note">Source: {audienceGrid.source}</p>
+    </section>
+  );
+}

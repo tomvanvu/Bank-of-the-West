@@ -72,7 +72,7 @@ export const avalanche = {
   },
 
   blend: {
-    heading: "High-touch strategy blend: scaling FY20’s wins into FY21 with Forbes, WSJ and Business Insider",
+    heading: "High-touch strategy blend into C-suite champions and decision makers: scaling FY20’s wins into FY21–FY23 with Forbes, WSJ/Barron’s and Business Insider",
     steps: [
       { title: "Always-on design", copy: "Consistent, refreshed coverage of Bank of the West content all year." },
       {
@@ -190,15 +190,16 @@ export const avalanche = {
     height: 250,
     heading: "Introducing TreasuryNow reinforced with brand (animated series)",
     copy:
-      "Rather than commission a new treasury design, we resized an existing animated 300×250 to the 300×600 avalanche: “A new treasury platform so smart… it cuts the learning curve.”",
+      "Rather than commission a new treasury design, we resized an existing animated 300×250 to the 300×600 avalanche:",
+    quote: "“A new treasury platform so smart… it cuts the learning curve.”",
     alt: "Six animation frames: “A new treasury platform so smart”, a rising and falling curve, “It cuts the learning curve” with scissors, the Bank of the West logo, and an end frame reading “See how we’re transforming treasury management. Learn more.”",
   },
 
   forbes: {
     heading: "Media story: the same designs on Forbes BrandVoice",
     stats: [
-      { value: "2.8M", label: "estimated impressions" },
-      { value: "Mar – Aug", label: "recommended flight" },
+      { value: "~2.8M", label: "estimated impressions" },
+      { value: "Jan to Dec", label: "recommended annual flights" },
       { value: "100%", label: "share of voice on Bank of the West stories" },
       { value: "$12.5K", label: "saved on a negotiated extra article" },
     ],
@@ -208,7 +209,7 @@ export const avalanche = {
       "Our content lives alongside Forbes.com editorial flow.",
     ],
     targeting: ["CCB ABM list", "SME ABM list", "Sustainability ABM list", "Third-party: C-suites in finance and BDMs in banking"],
-    benchmark: "Page views, average time spent, total engaged time, search referrals",
+    benchmark: "Page views, retargeted visitors, return & engaged frequency, referrals from ABM journey, total engaged time, search referrals",
     flow: {
       entries: ["Article stream (targeted)", "Search", "Native in-stream module", "Forbes.com brand homepage"],
       hub: "Bank of the West content on Forbes.com",
@@ -263,7 +264,7 @@ export const avalanche = {
       src: novB,
       width: 600,
       height: 1100,
-      title: "Avalanche #4 · Treasury × Climate",
+      title: "Treasury × Climate",
       caption: "November 2021: climate crisis, 6 factors transforming treasury infographic, remote work",
       alt: "WSJ avalanche unit: “The climate crisis can’t be solved without banks. Find out why. Discover insights”, “Do you know the 6 factors transforming treasury management? View infographic”, brand frame “Treasury solutions built for the new normal. Learn more”, and “Remote work is here to stay. Is treasury prepared? Read article.”",
     },

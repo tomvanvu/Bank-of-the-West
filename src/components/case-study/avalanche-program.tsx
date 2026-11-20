@@ -102,7 +102,7 @@ export function AvalancheProgram() {
           </div>
 
           <div className="aval-matrix-wrap">
-            <p className="aval-label">Five custom themes · six-week runs</p>
+            <p className="aval-label">Five custom themes · six-week sequenced runs bolstering continuity with affinities shaped with thought leadership</p>
             <div className="aval-matrix" role="table" aria-label="Avalanche themes and their content slots">
               <div className="aval-matrix-head" role="row">
                 <span role="columnheader">Theme</span>
@@ -164,7 +164,9 @@ export function AvalancheProgram() {
       <div className="aval-block aval-storyboard">
         <div>
           <h3 className="aval-heading">{avalanche.storyboard.heading}</h3>
-          <p className="aval-muted">{avalanche.storyboard.copy}</p>
+          <p className="aval-muted">
+            {avalanche.storyboard.copy} <strong className="aval-quote">{avalanche.storyboard.quote}</strong>
+          </p>
         </div>
         <div className="aval-strip">
           <img
@@ -201,6 +203,7 @@ export function AvalancheProgram() {
             <p className="aval-flow-exit">{avalanche.forbes.flow.exit}</p>
           </div>
           <div className="aval-forbes-detail">
+            <p className="aval-label">Sample Sponsored Media &amp; Content Progression on WSJ</p>
             <ol className="aval-schedule">
               {avalanche.forbes.schedule.map((s) => (
                 <li key={s.month}>
@@ -224,7 +227,7 @@ export function AvalancheProgram() {
 
       {/* Creative gallery */}
       <div className="aval-block">
-        <h3 className="aval-heading">Sample Customized Media</h3>
+        <h3 className="aval-heading">Sample Sponsored Customized Media</h3>
         <ul className="aval-gallery">
           {avalanche.creatives
             .filter((c) => !c.sequence)
@@ -241,7 +244,7 @@ export function AvalancheProgram() {
               </li>
             ))}
         </ul>
-        <p className="aval-label aval-seq-label">Animated first-frame sequences · 300×600</p>
+        <p className="aval-label aval-seq-label">Sample of animated first-frame sequences · 300×600</p>
         <ul className="aval-gallery aval-sequences">
           {avalanche.creatives
             .filter((c) => c.sequence)

@@ -33,10 +33,10 @@ export type EcoSample = {
 };
 
 export const wsjEcosystem = {
-  eyebrow: "WSJ | Barron’s Group ecosystem · 2021",
+  eyebrow: "WSJ | Barron’s Group sponsored media & content ecosystem · 2021–2023",
   title: "Surround the reader: four WSJ touchpoints, one Bank of the West destination.",
   copy:
-    "From June 1 to December 31, 2021, the B2B campaign ran across the WSJ | Barron’s Group network. Custom avalanche units followed ABM audiences across WSJ.com. A run-of-site buyout owned WSJ Pro Sustainable Business, and sponsorship of its newsletter reached readers in their inbox. Every touchpoint sent readers to Bank of the West landing pages.",
+    "The B2B campaign ran across the WSJ | Barron’s Group network. Custom avalanche units followed ABM audiences and retargeted Bank of the West visitors across WSJ.com and its ecosystem sites. A run-of-site buyout owned WSJ Pro Sustainable Business, and sponsorship of the WSJ newsletter reached readers in their inbox. Every touchpoint sent readers to Bank of the West landing pages.",
   flight: "Jun 1 – Dec 31, 2021",
   categories: [
     {
