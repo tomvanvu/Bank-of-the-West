@@ -85,8 +85,8 @@ export const adShowcase = {
       channels: "Forbes BrandVoice · Meta · Instagram · LinkedIn · Bidtellect native",
       stats: [
         { value: "4.2K", label: "targeted accounts visited" },
-        { value: "1.6K", label: "engaged accounts" },
-        { value: "25.6K", label: "return & engaged potential decision makers" },
+        { value: "1.6K", label: "engaged marketing qualified accounts (MQA)" },
+        { value: "25.6K", label: "return & engaged contacts (MQBG): decision makers, champions, influencers" },
       ],
       source: "FY23 B2B/CCB Content AMP and FY23 B2B media & flighting calendar; Forbes BrandVoice, 2021",
     },
