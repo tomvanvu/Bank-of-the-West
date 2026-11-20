@@ -1832,3 +1832,177 @@ a:focus-visible,summary:focus-visible {
   .pillars-roof { clip-path: none; border-radius: 6px; }
   .pillars-roof strong { font-size: 18px; }
 }
+
+/* ---------- WSJ | Barron's ecosystem ---------- */
+.eco {
+  --seg: var(--primary);
+  border-top: 1px solid var(--border);
+  padding-block: 48px 40px;
+}
+.eco-intro { max-width: 900px; }
+.eco-title {
+  text-wrap: balance;
+  margin-top: 18px;
+  font-size: 32px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.eco-copy {
+  color: var(--muted-foreground);
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+.eco-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 32px;
+}
+.eco-flow > li { position: relative; display: flex; }
+.eco-flow-arrow {
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  translate: -50% -50%;
+  width: 22px;
+  height: 22px;
+  color: var(--primary);
+}
+.eco-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 18px;
+  text-align: left;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity .2s, border-color .2s, background .2s;
+}
+.eco-card:hover { border-color: color-mix(in oklab, var(--primary) 60%, var(--border)); }
+.eco-card[aria-pressed=true] { background: color-mix(in oklab, var(--primary) 9%, var(--card)); border-color: var(--primary); }
+.eco-card[data-dimmed=true] { opacity: .55; }
+.eco-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.is-destination .eco-card {
+  border-top-color: #75dac4;
+  background: color-mix(in oklab, #75dac4 7%, var(--card));
+}
+.eco-card-head { display: flex; align-items: center; gap: 8px; }
+.eco-num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+.is-destination .eco-num { background: #75dac4; }
+.eco-role {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.is-destination .eco-role { color: #75dac4; }
+.eco-count { margin-left: auto; color: var(--muted-foreground); font-size: 11px; }
+.eco-card strong { font-size: 16px; line-height: 1.35; }
+.eco-card-copy { color: var(--muted-foreground); font-size: 13px; line-height: 1.6; }
+.eco-specs {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+}
+.eco-track {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  padding-bottom: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.eco-slide {
+  flex: 0 0 min(560px, 86%);
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.eco-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 330px;
+  padding: 16px;
+  background: oklch(16.5% .002 270);
+  cursor: zoom-in;
+}
+.eco-media img {
+  max-width: 100%;
+  max-height: 298px;
+  width: auto;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / .35);
+}
+.eco-media:hover .ads-zoom,
+.eco-media:focus-visible .ads-zoom { opacity: 1; }
+.eco-media:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.eco-slide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 18px;
+  border-top: 1px solid var(--border);
+}
+.eco-slide-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.eco-slide-tag span {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-radius: 50%;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.eco-slide-body h3 { font-size: 15px; font-weight: 700; line-height: 1.45; }
+.eco-slide-body p:last-child { color: var(--muted-foreground); font-size: 12.5px; line-height: 1.5; }
+@media (max-width: 1100px) {
+  .eco-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eco-flow > li:nth-child(3) .eco-flow-arrow { display: none; }
+}
+@media (max-width: 600px) {
+  .eco-title { font-size: 25px; }
+  .eco-flow { grid-template-columns: 1fr; gap: 30px; }
+  .eco-flow-arrow { left: 50%; top: -15px; rotate: 90deg; }
+  .eco-flow > li:nth-child(3) .eco-flow-arrow { display: block; }
+  .eco-media { height: 240px; }
+  .eco-media img { max-height: 208px; }
+}

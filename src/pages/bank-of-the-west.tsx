@@ -4,6 +4,7 @@ import { AdShowcase } from "@/components/case-study/ad-showcase";
 import { AbxDiagram } from "@/components/case-study/abx-diagram";
 import { AvalancheProgram } from "@/components/case-study/avalanche-program";
 import { BuyingCommittee } from "@/components/case-study/buying-committee";
+import { WsjEcosystem } from "@/components/case-study/wsj-ecosystem";
 import { ContentPillars } from "@/components/case-study/content-pillars";
 import { CaseMetrics } from "@/components/case-study/case-metrics";
 import { MoreSelectedWork } from "@/components/case-study/more-selected-work";
@@ -48,6 +49,7 @@ export function BankOfTheWestPage() {
         <ContentPillars />
         <AdShowcase />
         <AvalancheProgram />
+        <WsjEcosystem />
         <MoreSelectedWork items={moreSelectedWork} />
       </main>
       <SiteFooter />
