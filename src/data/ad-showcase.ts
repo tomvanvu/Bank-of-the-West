@@ -70,7 +70,7 @@ export type Ad = {
 };
 
 export const adShowcase = {
-  eyebrow: "Paid media in market",
+  eyebrow: "Paid media in market | Samples",
   title: "One message architecture, three buying motions.",
   copy:
     "A sampling of the social, native and display ads behind the program. Each segment got its own offer, channel " +
