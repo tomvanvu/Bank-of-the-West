@@ -182,7 +182,7 @@ export const avalanche = {
       name: "Treasury × Climate",
       theme: "Climate risk meets treasury",
       lob: "CCB",
-      banner: "Banner 4 · revised",
+      banner: "Banner 6 · revised",
       goLive: "",
       creative: "sustainable-business",
       slots: [
