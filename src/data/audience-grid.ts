@@ -104,10 +104,10 @@ export const audienceGrid = {
     engine: [
       { step: "Climate & sustainability themes", detail: "Kelp-forest restoration, protecting public lands and fossil-fuel divestment set the shared story." },
       { step: "Bank of the West × affiliate", detail: "Co-branded with Backbone Media, The Conservatory Alliance and Sustainable Surf, including National Park promotions and the member list." },
-      { step: "Activation", detail: "The disappearing sand-art billboard: the world’s first, built to leave no trace." },
+      { step: "Activation", detail: "The disappearing sand-art billboard, transformed across social and other channels." },
       { step: "Ambassadors", detail: "A turnkey, social-ready share kit for surfers, athletes, sustainability leaders, NGOs and brands." },
       { step: "Organic posts boosted for prominence", detail: "The best partner and ambassador posts got paid boosts on Meta, Instagram, X and LinkedIn to extend their reach." },
-      { step: "Paid & earned", detail: "Paid media ran alongside focused earned outreach, landing coverage in Surfline, Gearminded and NBC Bay Area." },
+      { step: "Paid & earned", detail: "Paid media on sustainability and climate themes ran alongside earned outreach, landing coverage in Surfline, Gearminded and NBC Bay Area." },
       { step: "Bank of the West & partner landing pages", detail: "Every touchpoint led to co-branded and Bank of the West sustainability pages." },
       { step: "Retarget", detail: "Engaged visitors fed back into ABM sustainability lists for CCB and SME." },
     ],
