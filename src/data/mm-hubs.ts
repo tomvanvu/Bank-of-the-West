@@ -68,8 +68,8 @@ export const mmHubs = {
       feature: "Infographic: how millennials are shaping the wine business",
       thumb: industriesThumb,
       full: industriesFull,
-      fullWidth: 1302,
-      fullHeight: 1951,
+      fullWidth: 1400,
+      fullHeight: 2098,
       alt: "Means & Matters Industries hub featuring a wine-business infographic, with articles on agribusiness, dairy and energy, commercial real estate, urban mobility, solar and the CHIPS Act.",
     },
     {
@@ -92,8 +92,8 @@ export const mmHubs = {
       feature: "The 7 questions every purpose-driven company should ask their bank",
       thumb: sustBizThumb,
       full: sustBizFull,
-      fullWidth: 793,
-      fullHeight: 1970,
+      fullWidth: 1400,
+      fullHeight: 3480,
       alt: "Means & Matters Sustainable Business hub with sections for climate risk, women in business, leading with purpose and podcasts.",
     },
     {
@@ -128,8 +128,8 @@ export const mmHubs = {
       feature: "An entrepreneur’s journey from law school to global manufacturing",
       thumb: wibThumb,
       full: wibFull,
-      fullWidth: 848,
-      fullHeight: 1968,
+      fullWidth: 1400,
+      fullHeight: 3248,
       alt: "Means & Matters Women in Business hub with founder stories, podcasts, events and guides to capital and cash flow for women entrepreneurs.",
     },
     {
