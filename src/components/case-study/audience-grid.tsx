@@ -55,6 +55,31 @@ export function AudienceGrid() {
         ))}
       </div>
 
+      <figure className="aud-spot">
+        <div className="aud-spot-head">
+          <p className="aud-label">{audienceGrid.partnerSpotlight.label}</p>
+          <h3 className="aud-spot-title">{audienceGrid.partnerSpotlight.title}</h3>
+          <p className="aud-spot-partners">{audienceGrid.partnerSpotlight.partners}</p>
+        </div>
+        <div className="aud-spot-story">
+          {audienceGrid.partnerSpotlight.story.map((part) => (
+            <div key={part.heading}>
+              <h4>{part.heading}</h4>
+              <p>{part.copy}</p>
+            </div>
+          ))}
+        </div>
+        <ol className="aud-spot-engine" aria-label="How the partner engine worked">
+          {audienceGrid.partnerSpotlight.engine.map((e, i) => (
+            <li key={e.step}>
+              <span className="aud-spot-num">{i + 1}</span>
+              <strong>{e.step}</strong>
+              <span>{e.detail}</span>
+            </li>
+          ))}
+        </ol>
+      </figure>
+
       <figure className="aud-converge">
         <h3 className="aud-heading">{convergence.heading}</h3>
         <div className="aud-converge-flow">

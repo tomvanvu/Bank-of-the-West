@@ -52,18 +52,62 @@ export const audienceGrid = {
     },
     {
       id: "partners",
-      label: "Purpose-aligned communities",
-      lob: "Co-marketing · Backbone Media & The Conservatory Alliance",
+      label: "Purpose-aligned communities & ambassadors",
+      lob: "Co-marketing · affiliate, ambassador & earned · Backbone Media & The Conservatory Alliance",
       segment: "partner",
-      who: "Conservation-minded members who overlap CCB and SME buying groups.",
+      who: "Conservation-minded members, athletes, NGOs and sustainability brands whose networks overlap CCB and SME buying groups.",
       cells: {
-        shortlist: ["ABM Conservatory Alliance membership list", "CCB + SME audiences"],
-        sequence: ["Boosted sponsored posts", "National Park co-brand promotions", "Meta, Instagram, X, LinkedIn"],
-        affinity: ["Shared ESG purpose: protecting public lands"],
-        confirm: ["Brand consideration across both LOBs"],
+        shortlist: [
+          "ABM Conservatory Alliance membership list",
+          "CCB + SME audiences",
+          "Ambassador network: surfers, athletes, sustainability leaders, NGOs and brands",
+        ],
+        sequence: [
+          "Boosted sponsored posts and National Park co-brand promotions",
+          "Disappearing sand-art billboard for kelp-forest restoration",
+          "Turnkey social share kit for ambassadors and partner brands",
+          "Earned media outreach",
+          "Meta, Instagram, X, LinkedIn",
+        ],
+        affinity: [
+          "Shared ESG purpose: protecting public lands and ocean habitats",
+          "Leave-no-trace creative that proves the message",
+          "Trusted third-party voices instead of bank ads",
+        ],
+        confirm: [
+          "Awareness of sustainable finance and fossil-fuel divestment",
+          "Earned coverage in surf, outdoor and broadcast news",
+          "Brand consideration across both LOBs",
+        ],
       },
     },
   ] satisfies AudienceProfile[],
+  partnerSpotlight: {
+    label: "Earned & organic · co-marketing spotlight",
+    title: "Elevating cultural awareness of sustainable finance.",
+    partners: "Backbone Media · The Conservatory Alliance · Sustainable Surf",
+    story: [
+      {
+        heading: "Challenge",
+        copy: "Bank of the West was encouraging people to move money away from the fossil-fuel industry, but sustainable finance was unknown to most of the public. It needed cultural awareness, not just ads.",
+      },
+      {
+        heading: "Solution",
+        copy: "Designed to leave no trace, a sand-art installation highlighted the bank’s work with Sustainable Surf to restore sea-kelp forests: the world’s first disappearing billboard, built to show disappearing habitats before they’re gone.",
+      },
+      {
+        heading: "Results",
+        copy: "Coverage landed in Surfline, Gearminded, NBC Bay Area and more, carrying the sustainable-finance message to audiences paid media rarely reaches.",
+      },
+    ],
+    engine: [
+      { step: "Affiliate", detail: "Conservatory Alliance member list and National Park co-brand promotions, boosted on social." },
+      { step: "Activation", detail: "The disappearing sand-art billboard for kelp-forest restoration." },
+      { step: "Ambassadors", detail: "A turnkey, social-ready share kit for surfers, athletes, sustainability leaders, NGOs and brands." },
+      { step: "Earned", detail: "Focused media outreach timed with the installation and the ambassador shares." },
+      { step: "Retarget", detail: "Engaged visitors fed back into ABM sustainability lists for CCB and SME." },
+    ],
+  },
   convergence: {
     heading: "Where it converges",
     human: {
