@@ -32,24 +32,24 @@ export function BuyingCommittee() {
   };
 
   return (
-    <section className="committee" aria-labelledby="buying-committee-title">
+    <section id="buying-committee" className="committee" aria-labelledby="buying-committee-title">
       <div className="committee-intro">
         <p className="eyebrow">The buying committee</p>
         <h2 id="buying-committee-title" className="committee-title">
           Different roles. Different priorities. A shared outcome.
         </h2>
         <p className="committee-copy">
-          For TreasuryNow and Enterprise Loans &amp; Business Development (“One Client &amp; One Desk”), every deal was
+          For TreasuryNow and Enterprise Loans &amp; Business Development (“One Client / One Desk”), every deal was
           won by a committee, not a single buyer. The program mapped the buying group, tracked each stakeholder’s
           signals, and engaged decision makers, influencers, and champions across the journey to closed-won. Buying stages
-          ran on different clocks by segment: SMBs buy fast, mid-market buyers need flexibility and automation, and
-          upmarket enterprises run long, multi-stakeholder cycles.
+          ran on different clocks by segment: upmarket enterprises run long, multi-stakeholder cycles, mid-market buyers need flexibility and automation, and
+          SMBs buy fast.
         </p>
       </div>
 
       <figure className="committee-figure">
         <div className="committee-figure-bar">
-          <p>Infographic · The Buying Committee</p>
+          <p>Infographic · The buying committee</p>
           <Button variant="outline" className="committee-expand" onClick={openViewer} aria-haspopup="dialog">
             <Maximize2 aria-hidden /> Expand
           </Button>
@@ -66,7 +66,7 @@ export function BuyingCommittee() {
           </button>
         </div>
         <figcaption>
-          The Buying Committee: role lenses, buying triggers, committee size, buying stages by segment, and the
+          The buying committee: role lenses, buying triggers, committee size, buying stages by segment, and the
           signal-driven journey to closed-won. Select <strong>Expand</strong> for the full-resolution view.
         </figcaption>
       </figure>
@@ -83,7 +83,7 @@ export function BuyingCommittee() {
         {open && (
           <div className="committee-viewer">
             <div className="committee-toolbar">
-              <p id="committee-dialog-title">The Buying Committee</p>
+              <p id="committee-dialog-title">The buying committee</p>
               <div className="flex items-center gap-1">
                 <Button
                   variant="ghost"

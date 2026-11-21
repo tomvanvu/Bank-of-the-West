@@ -11,7 +11,7 @@ export type AudienceProfile = {
 
 export const audienceGrid = {
   eyebrow: "Audience strategy · FY22 → FY23",
-  title: "Top-Level Audience Profile Grid | ABM Platforms",
+  title: "Top-level audience profile grid | ABM platforms.",
   subtitle: "Two buyer profiles, one decision flow, converging on TreasuryNow.",
   copy: [
     "Wealth reaches executives and the C-suite. Women in business and owner-operators reach the companies they run. Demandbase + multi-channel programmatic advertising platform + B2B data intelligence & intent data platforms.",
@@ -33,7 +33,7 @@ export const audienceGrid = {
       cells: {
         shortlist: ["ABM Key Accounts", "ABM CCB", "ABM Technology", "ABM Food & Agri", "ABM Sustainability – CCB", "Retargeting"],
         sequence: ["WSJ avalanche & ROS buyout", "Forbes BrandVoice", "LinkedIn sponsored + Economic Update Live", "Meta, Instagram, LinkedIn, StackAdapt/Bombora interest & intent signals, contextual psychographic profile behaviors, programmatic contextual display, targeted/interest ads, feeds & stories"],
-        affinity: ["Augustin byline: the greening of banks", "CFO Journeys · Journey to Treasury", "Wealth & legacy planning"],
+        affinity: ["Executive byline: the greening of banks", "CFO Journeys · Journey to Treasury", "Wealth & legacy planning"],
         confirm: ["TreasuryNow platform", "Treasury management", "Commercial banking", "Wealth management"],
       },
     },
@@ -46,7 +46,7 @@ export const audienceGrid = {
       cells: {
         shortlist: ["ABM SME WIB & WE", "ABM Sustainability – SME", "Retargeting"],
         sequence: ["Meta, Instagram, LinkedIn, Bidtellect/Simpli.fi programmatic contextual display, targeted/interest ads, feeds & stories", "LinkedIn Live: Breaking Through", "Small Business Week", "Forbes Bold Women"],
-        affinity: ["Bossy Cosmetics · Campfire Coffee · Village Vet", "Certified woman-owned business guide", "Working Women: 5 ideas"],
+        affinity: ["Founder & customer stories", "Certified woman-owned business guide", "Working Women: 5 ideas"],
         confirm: ["Business checking", "Merchant Services", "TreasuryNow as they scale"],
       },
     },
@@ -99,7 +99,7 @@ export const audienceGrid = {
         },
       ],
     },
-    core: { label: "Brand Affinity × Trust", detail: "One brand and One Client & One Desk solution play" },
+    core: { label: "Brand Affinity × Trust", detail: "One brand and One Client / One Desk solution play" },
     outcome: {
       label: "TreasuryNow + financial product portfolio",
       detail:
@@ -111,7 +111,7 @@ export const audienceGrid = {
     heading: "FY22 → FY23: campaigns regrouped to mirror lines of business",
     before: ["Evergreen", "TNow", "Live Events"],
     after: ["LOB CCB", "LOB SME", "Live Events (LOB SME)"],
-    note: "Rolling segments up by LOB lets reporting zoom out to the business and down to each segment, with cross-segment comparisons. After the final stage of the BMO acquisition, if the Scott Anderson Economic Update continues, Live Events will also include CCB audiences.",
+    note: "Rolling segments up by LOB lets reporting zoom out to the business and down to each segment, with cross-segment comparisons. After the final stage of the BMO acquisition, if the chief economist’s Economic Update continues, Live Events will also include CCB audiences.",
   },
   source: "FY23 Q1 B2B audience grid and Backbone Media boosted-post plan; FY23 Q1–Q2 campaign structure.",
 };

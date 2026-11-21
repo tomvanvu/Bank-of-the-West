@@ -21,9 +21,9 @@ export type SegmentCycle = {
 };
 
 export const buyingCommittee = {
-  title: "The Buying Committee",
+  title: "The buying committee",
   subtitle: "Different roles. Different priorities. A shared outcome.",
-  scope: "For TreasuryNow and Enterprise Loans & Business Development (“One Client & One Desk”)",
+  scope: "For TreasuryNow and Enterprise Loans & Business Development (“One Client / One Desk”)",
   intro: ["Map the buying group, track their signals, and engage each stakeholder", "across the journey to closed-won."],
   breadcrumb: ["People", "Signals", "Orchestration", "Pipeline"],
   promise: ["From buying-group signals", "to closed-won pipeline."],
@@ -71,9 +71,9 @@ export const buyingCommittee = {
     "Intent signals (research, content, site visits)",
   ],
   committeeSizes: [
-    { segment: "SMB", size: "2 – 4 people" },
-    { segment: "Mid-market", size: "4 – 8 people" },
     { segment: "Upmarket", size: "~13 internal + external" },
+    { segment: "Mid-market", size: "4 – 8 people" },
+    { segment: "SMB", size: "2 – 4 people" },
   ],
   stages: [
     { id: "engagement", label: "Engagement" },
@@ -83,12 +83,13 @@ export const buyingCommittee = {
   /** Illustrative, typical B2B ranges — the bars are drawn to the same time scale. */
   segmentCycles: [
     {
-      segment: "SMB",
-      committee: "2 – 4 people",
-      cycle: "Weeks – 3 months",
-      months: [0.5, 0.75, 1.25],
-      headline: "Buy fast, smaller deals.",
-      lines: ["Value referrals and", "low-risk offers."],
+      segment: "Upmarket",
+      committee: "~13 internal + external",
+      cycle: "6 – 18+ months",
+      months: [2.5, 4, 5.5],
+      tail: 6,
+      headline: "Prestige, but long sales cycles.",
+      lines: ["Demand customization and", "multi-stakeholder alignment."],
     },
     {
       segment: "Mid-market",
@@ -99,13 +100,12 @@ export const buyingCommittee = {
       lines: ["Require automation and", "reliable support."],
     },
     {
-      segment: "Upmarket",
-      committee: "~13 internal + external",
-      cycle: "6 – 18+ months",
-      months: [2.5, 4, 5.5],
-      tail: 6,
-      headline: "Prestige, but long sales cycles.",
-      lines: ["Demand customization and", "multi-stakeholder alignment."],
+      segment: "SMB",
+      committee: "2 – 4 people",
+      cycle: "Weeks – 3 months",
+      months: [0.5, 0.75, 1.25],
+      headline: "Buy fast, smaller deals.",
+      lines: ["Value referrals and", "low-risk offers."],
     },
   ] satisfies SegmentCycle[] as SegmentCycle[],
   journey: [

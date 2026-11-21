@@ -5,6 +5,7 @@ import { AbxDiagram } from "@/components/case-study/abx-diagram";
 import { AvalancheProgram } from "@/components/case-study/avalanche-program";
 import { BuyingCommittee } from "@/components/case-study/buying-committee";
 import { WsjEcosystem } from "@/components/case-study/wsj-ecosystem";
+import { CaseResults, Glossary, OnThisPage } from "@/components/case-study/case-extras";
 import { AudienceGrid } from "@/components/case-study/audience-grid";
 import { ContentPillars } from "@/components/case-study/content-pillars";
 import { CaseMetrics } from "@/components/case-study/case-metrics";
@@ -35,7 +36,8 @@ export function BankOfTheWestPage() {
         </p>
         <img className="case-cover mt-10" src={project.image} width={1440} height={960} alt={project.imageAlt} />
         <CaseMetrics outcomes={project.outcomes} />
-        <div className="case-prose grid gap-12 border-t border-border py-12 md:grid-cols-2">
+        <OnThisPage />
+        <div id="challenge" className="case-prose grid gap-12 border-t border-border py-12 md:grid-cols-2">
           <section>
             <h2>The challenge</h2>
             <p>{project.challenge}</p>
@@ -52,6 +54,8 @@ export function BankOfTheWestPage() {
         <AdShowcase />
         <AvalancheProgram />
         <WsjEcosystem />
+        <CaseResults />
+        <Glossary />
         <MoreSelectedWork items={moreSelectedWork} />
       </main>
       <SiteFooter />

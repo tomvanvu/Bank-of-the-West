@@ -4,7 +4,7 @@ export function ContentPillars() {
   const { pillars, segmentLabels, offers } = contentPillars;
 
   return (
-    <section className="pillars" aria-labelledby="pillars-title">
+    <section id="content-pillars" className="pillars" aria-labelledby="pillars-title">
       <div className="pillars-intro">
         <p className="eyebrow">{contentPillars.eyebrow}</p>
         <h2 id="pillars-title" className="pillars-title">

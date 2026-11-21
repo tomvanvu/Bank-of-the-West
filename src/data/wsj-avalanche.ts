@@ -43,9 +43,9 @@ export type AvalancheCreative = {
 
 export const avalanche = {
   eyebrow: "High-impact media · FY21 – FY23",
-  title: "Custom avalanche units: five themes, one premium stack.",
+  title: "Custom avalanche units: six themes, one premium stack.",
   copy:
-    "Always-on social kept the buying group warm. For high-visibility moments we bought WSJ custom avalanche units, a 300×600 stack that pairs a brand frame with three content tiles. Each tile sends readers to owned content, and the brand frame closes with “Connect with us.” We rotated five themes on six-week runs and reused the same designs as Forbes BrandVoice banners.",
+    "Always-on social kept the buying group warm. For high-visibility moments we bought WSJ custom avalanche units, a 300×600 stack that pairs a brand frame with three content tiles. Each tile sends readers to owned content, and the brand frame closes with “Connect with us.” We rotated six themes on six-week runs and reused the same designs as Forbes BrandVoice banners.",
 
   audience: {
     heading: "Business decision makers are…",
@@ -72,7 +72,7 @@ export const avalanche = {
   },
 
   blend: {
-    heading: "High-touch strategy blend into C-suite champions and decision makers: scaling FY20’s wins into FY21–FY23 with Forbes, WSJ/Barron’s and Business Insider",
+    heading: "High-touch blend for C-suite champions and decision makers: FY20’s wins scaled into FY21–FY23 with Forbes, WSJ/Barron’s and Business Insider.",
     steps: [
       { title: "Always-on design", copy: "Consistent, refreshed coverage of Bank of the West content all year." },
       {
@@ -124,7 +124,7 @@ export const avalanche = {
       slots: [
         { label: "Cigarettes / Windmills", destination: "woe" },
         { label: "What on Earth B2B video", destination: "mm" },
-        { label: "Augustin byline: “We can’t solve the climate crisis without banks”", destination: "perspectives" },
+        { label: "Executive byline: “We can’t solve the climate crisis without banks”", destination: "perspectives" },
         { label: "Climate risk infographic", destination: "mm" },
       ],
     },
@@ -156,8 +156,8 @@ export const avalanche = {
       slots: [
         { label: "Brand ad", destination: "tbd", next: "brand-lp" },
         { label: "Podcast series", destination: "mm" },
-        { label: "Bossy Cosmetics profile", destination: "mm" },
-        { label: "Nandia / MLK Hospital", destination: "mm" },
+        { label: "Woman-founder profile", destination: "mm" },
+        { label: "Community hospital profile", destination: "mm" },
       ],
     },
     {
@@ -176,12 +176,28 @@ export const avalanche = {
         { label: "A techie rethinks the salad model", destination: "mm" },
       ],
     },
+    {
+      id: "treasury-climate",
+      number: 6,
+      name: "Treasury × Climate",
+      theme: "Climate risk meets treasury",
+      lob: "CCB",
+      banner: "Banner 4 · revised",
+      goLive: "",
+      creative: "sustainable-business",
+      slots: [
+        { label: "Treasury solutions built for the new normal", destination: "treasury-now" },
+        { label: "The climate crisis can’t be solved without banks", destination: "perspectives" },
+        { label: "Remote work is here to stay. Is treasury prepared?", destination: "perspectives" },
+        { label: "6 factors transforming treasury management", destination: "perspectives" },
+      ],
+    },
   ] satisfies AvalancheTheme[],
 
   specs: [
     { value: "300×600 + 300×250", label: "WSJ avalanche sizes, with two extra back frames" },
     { value: "6 weeks", label: "run period per theme" },
-    { value: "5 banner designs", label: "one per theme" },
+    { value: "5 banner designs", label: "carrying 6 themes" },
     { value: "4 sizes", label: "reused on Forbes BrandVoice: 970×250, 300×600, 300×250, 320×50" },
   ],
 
@@ -189,7 +205,7 @@ export const avalanche = {
     src: storyboard,
     width: 1880,
     height: 250,
-    heading: "Introducing TreasuryNow reinforced with brand (animated series)",
+    heading: "Introducing TreasuryNow, reinforced with brand (animated series)",
     copy:
       "Rather than commission a new treasury design, we resized an existing animated 300×250 to the 300×600 avalanche:",
     quote: "“A new treasury platform so smart… it cuts the learning curve.”",
@@ -217,9 +233,9 @@ export const avalanche = {
       exit: "Ad unit drives to Bank of the West’s landing page or homepage",
     },
     schedule: [
-      { month: "Jul", story: "Augustin byline: the greening of banks", creative: "What on Earth (cigarette / windmill)" },
-      { month: "Aug", story: "Treasury solutions content", creative: "Avalanche Banner 3 design" },
-      { month: "Sep", story: "Bossy Cosmetics: profile of a woman entrepreneur", creative: "Avalanche Banner 4 design" },
+      { month: "1", story: "Executive byline: the greening of banks", creative: "What on Earth (cigarette / windmill)" },
+      { month: "2", story: "Treasury solutions content", creative: "Avalanche Banner 3 design" },
+      { month: "3", story: "Profile of a woman entrepreneur", creative: "Avalanche Banner 4 design" },
     ],
   },
 
@@ -239,7 +255,7 @@ export const avalanche = {
       width: 600,
       height: 1100,
       title: "Banner 2 · Positive Banking, alt back frame",
-      caption: "What on Earth video, Augustin byline, climate infographic",
+      caption: "What on Earth video, executive byline, climate infographic",
       alt: "WSJ avalanche unit: “What on Earth is your company’s bank financing? Watch the video”, “We can’t solve the climate crisis without banks. Read the article”, brand frame “Learn about what we do and don’t finance”, and “How climate change is costing your company. See infographic.”",
     },
     {
@@ -321,5 +337,5 @@ export const avalanche = {
     },
   ] satisfies AvalancheCreative[],
 
-  source: "FY21 B2B Plan & Banner Needs, High Impact track (Forbes & WSJ); WSJ Digital Avalanche #1–#4 production files and reveal decks, Jan–Dec 2021–2023.",
+  source: "FY21 B2B Plan & Banner Needs, High Impact track (Forbes & WSJ); WSJ Digital Avalanche production files and reveal decks.",
 };

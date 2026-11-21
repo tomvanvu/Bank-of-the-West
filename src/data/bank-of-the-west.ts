@@ -148,7 +148,7 @@ export type AbxStage = {
 
 export const abxDiagram = {
   kicker: "ABX growth strategy",
-  title: "ABX: From Buying-Group Signals to Closed-Won Pipeline",
+  title: "ABX: from buying-group signals to closed-won pipeline.",
   roleHeading: "One buying group. Different paths to readiness.",
   rolePremise:
     "Job function, decision authority, and individual intent shape each buying stage. A decision maker may still be weighing value while an influencer evaluates fit and a champion builds internal support.",

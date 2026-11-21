@@ -60,7 +60,7 @@ export function WsjEcosystem() {
     setOpenIndex((i) => (i === null ? i : (i + direction + samples.length) % samples.length));
 
   return (
-    <section className="eco" aria-labelledby="eco-title">
+    <section id="wsj-ecosystem" className="eco" aria-labelledby="eco-title">
       <div className="eco-intro">
         <p className="eyebrow">{wsjEcosystem.eyebrow}</p>
         <h2 id="eco-title" className="eco-title">

@@ -73,7 +73,7 @@ export function AdShowcase() {
   const chooseFilter = (next: Filter) => setFilter((current) => (current === next ? "all" : next));
 
   return (
-    <section className="ads" aria-labelledby="ads-title">
+    <section id="paid-media" className="ads" aria-labelledby="ads-title">
       <div className="ads-intro">
         <p className="eyebrow">{adShowcase.eyebrow}</p>
         <h2 id="ads-title" className="ads-title">

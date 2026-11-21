@@ -6,7 +6,7 @@ export function AudienceGrid() {
   const { stages, profiles, convergence, restructure } = audienceGrid;
 
   return (
-    <section className="aud" aria-labelledby="aud-title">
+    <section id="audience-grid" className="aud" aria-labelledby="aud-title">
       <div className="aud-intro">
         <p className="eyebrow">{audienceGrid.eyebrow}</p>
         <h2 id="aud-title" className="aud-title">

@@ -459,7 +459,7 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
       {/* ---------- Buying stages by segment ---------- */}
       <line x1={M} x2={R} y1={S.top} y2={S.top} stroke={hairline} />
       <text x={M} y={S.top + 54} fontSize={28} fontWeight={800} fill={ink}>
-        Buying Stages by Segment
+        Buying stages by segment
       </text>
       <text x={M} y={S.top + 86} fontSize={16.5} fill={muted}>
         Same stages, different clocks. Bars share one time scale, ending at closed-won (●); ranges are typical, not fixed.
@@ -640,7 +640,7 @@ export function BuyingCommitteeGraphic({ className, titleId, ...props }: BuyingC
           |
         </tspan>
         <tspan dx={14} fontSize={15.5} fontWeight={500} fill={primary}>
-          Enterprise Loans &amp; Business Development (“One Client &amp; One Desk”)
+          Enterprise Loans &amp; Business Development (“One Client / One Desk”)
         </tspan>
       </text>
       <rect x={R - 360} y={2485} width={52} height={3} rx={1.5} fill={`url(#${id("teal")})`} />

@@ -41,7 +41,7 @@ export const contentPillars = {
     },
     {
       id: "treasury",
-      name: "Treasury Built for the New Normal",
+      name: "Treasury built for the new normal",
       promise: "Help treasurers and CFOs modernize, consolidate and stay secure.",
       why: "Remote work, cyber threats and cross-border growth put treasury teams under new pressure.",
       insight: { value: "40%", label: "of C-level finance execs are reached via Forbes" },
@@ -59,7 +59,7 @@ export const contentPillars = {
     },
     {
       id: "industry",
-      name: "Industry Growth Insight",
+      name: "Industry growth insight",
       promise: "Bring sector-specific outlooks to the verticals we bank.",
       why: "Vertical ABM lists respond to their own industry’s questions, not generic banking messages.",
       segments: ["upmarket"],
@@ -76,7 +76,7 @@ export const contentPillars = {
     },
     {
       id: "women-diverse",
-      name: "Women & Diverse Business Owners",
+      name: "Women & diverse business owners",
       promise: "Champion women-owned, diverse and mission-driven businesses.",
       why: "2020 renewed the focus on diversity, and small-business owners want a bank that backs them.",
       insight: { value: "1,600+", label: "CEOs pledged to build more inclusive workplaces" },
@@ -84,9 +84,9 @@ export const contentPillars = {
       stories: [
         "How to become a certified woman-owned business",
         "Insights from bold women growing their businesses",
-        "Bossy Cosmetics: profile of a woman entrepreneur",
+        "Profile of a woman entrepreneur",
         "Farming While Female",
-        "Nandia / MLK Hospital",
+        "Community hospital profile",
         "Mission-driven marketing that pops (A/B)",
       ],
       hubs: "Means & Matters · Forbes BrandVoice channel",
@@ -94,7 +94,7 @@ export const contentPillars = {
     },
     {
       id: "wealth",
-      name: "Wealth for Owners & Executives",
+      name: "Wealth for owners & executives",
       promise: "Coalescing Brand Affinities × Trust × Wealth × Owners × Executives.",
       why: "Business owners’ personal wealth and company wealth are intertwined, so trust built on one opens the other.",
       segments: ["mid-market"],

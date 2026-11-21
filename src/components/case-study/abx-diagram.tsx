@@ -24,7 +24,7 @@ export function AbxDiagram() {
   const lastCycleIndex = abxDiagram.cycle.length - 1;
 
   return (
-    <section aria-labelledby="bank-abx-title" className="abx-diagram">
+    <section id="abx" aria-labelledby="bank-abx-title" className="abx-diagram">
       <p className="abx-kicker">{abxDiagram.kicker}</p>
       <h2 id="bank-abx-title" className="abx-title">
         {abxDiagram.title}

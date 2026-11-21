@@ -35,7 +35,7 @@ export function AvalancheProgram() {
   }, [open]);
 
   return (
-    <section className="aval" aria-labelledby="aval-title">
+    <section id="avalanche" className="aval" aria-labelledby="aval-title">
       <div className="aval-intro">
         <p className="eyebrow">{avalanche.eyebrow}</p>
         <h2 id="aval-title" className="aval-title">
@@ -83,7 +83,7 @@ export function AvalancheProgram() {
         </ol>
       </div>
 
-      {/* The diagram: unit anatomy + five themes mapped to destinations */}
+      {/* The diagram: unit anatomy + six themes mapped to destinations */}
       <figure className="aval-block aval-diagram">
         <h3 className="aval-heading">How an avalanche unit works, and what each theme carried</h3>
         <div className="aval-diagram-grid">
@@ -102,7 +102,8 @@ export function AvalancheProgram() {
           </div>
 
           <div className="aval-matrix-wrap">
-            <p className="aval-label">Performance &amp; Incrementality Phases · Five custom themes · six-week sequenced runs bolstering continuity with affinities shaped with thought leadership</p>
+            <p className="aval-label">Performance &amp; incrementality phases · Six themes · Six-week sequenced runs</p>
+            <p className="aval-muted aval-matrix-note">Each run carried continuity into the next, with affinity shaped by thought leadership.</p>
             <div className="aval-matrix" role="table" aria-label="Avalanche themes and their content slots">
               <div className="aval-matrix-head" role="row">
                 <span role="columnheader">Theme</span>
@@ -204,11 +205,11 @@ export function AvalancheProgram() {
             <p className="aval-flow-exit">{avalanche.forbes.flow.exit}</p>
           </div>
           <div className="aval-forbes-detail">
-            <p className="aval-label">Sample Sponsored Media &amp; Content Progression on WSJ</p>
+            <p className="aval-label">Sample sponsored media &amp; content progression on WSJ</p>
             <ol className="aval-schedule">
               {avalanche.forbes.schedule.map((s) => (
                 <li key={s.month}>
-                  <strong>{s.month}</strong>
+                  <strong>Step {s.month}</strong>
                   <span>
                     {s.story}
                     <small>{s.creative}</small>
@@ -228,7 +229,7 @@ export function AvalancheProgram() {
 
       {/* Creative gallery */}
       <div className="aval-block">
-        <h3 className="aval-heading">Sample Sponsored Customized Media</h3>
+        <h3 className="aval-heading">Sample sponsored customized media</h3>
         <ul className="aval-gallery">
           {avalanche.creatives
             .filter((c) => !c.sequence)
