@@ -102,7 +102,7 @@ export function AvalancheProgram() {
           </div>
 
           <div className="aval-matrix-wrap">
-            <p className="aval-label">Five custom themes · six-week sequenced runs bolstering continuity with affinities shaped with thought leadership</p>
+            <p className="aval-label">Performance &amp; Incrementality Phases · Five custom themes · six-week sequenced runs bolstering continuity with affinities shaped with thought leadership</p>
             <div className="aval-matrix" role="table" aria-label="Avalanche themes and their content slots">
               <div className="aval-matrix-head" role="row">
                 <span role="columnheader">Theme</span>
