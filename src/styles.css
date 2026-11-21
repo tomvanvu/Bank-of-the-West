@@ -1467,7 +1467,6 @@ a:focus-visible,summary:focus-visible {
 }
 .aval-theme-view svg { width: 13px; height: 13px; }
 .aval-theme-view:hover { text-decoration: underline; }
-.aval-theme-planned { font-style: italic; }
 .aval-slot {
   display: flex;
   flex-direction: column;

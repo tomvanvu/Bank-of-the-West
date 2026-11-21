@@ -126,9 +126,7 @@ export function AvalancheProgram() {
                         <button type="button" className="aval-theme-view" onClick={() => setOpenId(theme.creative!)}>
                           View unit <ArrowRight aria-hidden />
                         </button>
-                      ) : (
-                        <small className="aval-theme-planned">Planned</small>
-                      )}
+                      ) : null}
                     </span>
                   </div>
                   {theme.slots.map((slot: AvalancheSlot, i: number) => (
