@@ -9,7 +9,6 @@ import seqPlanting from "@/assets/ads/wsj-avalanche-seq-planting.webp";
 import seqTreasury from "@/assets/ads/wsj-avalanche-seq-treasury.webp";
 import originalSequence from "@/assets/ads/wsj-avalanche-original-sequence.webp";
 import sustainableBusiness from "@/assets/ads/wsj-avalanche-sustainable-business.webp";
-import novB from "@/assets/ads/wsj-avalanche-nov-b.webp";
 
 export type DestinationId = "woe" | "mm" | "perspectives" | "treasury-now" | "brand-lp" | "tbd";
 
@@ -258,7 +257,7 @@ export const avalanche = {
       width: 600,
       height: 1100,
       title: "Banner 4 · Sustainable Business",
-      caption: "Climate crisis, remote work, 6 factors transforming treasury",
+      caption: "Climate crisis, remote work, 6 factors transforming treasury; a later revision promoted the 6 factors to an infographic tile",
       alt: "WSJ avalanche unit: “The climate crisis can’t be solved without banks. Find out why. Discover insights”, “Remote work is here to stay. Is treasury prepared? Read article”, brand frame “Treasury solutions built for the new normal. Learn more”, and “Do you know the 6 factors transforming treasury management? Read article.”",
     },
     {
@@ -269,15 +268,6 @@ export const avalanche = {
       title: "Banner 5 · Sustainable Agriculture",
       caption: "Regenerative agriculture, the business of food, rethinking the salad model",
       alt: "WSJ avalanche unit: “Regenerative agriculture: soil advocacy comes of age. Read article”, “6 ways sustainability is reshaping the business of food. Read article”, brand frame “Sustainability is our business. Learn more”, and “A techie rethinks the salad model. Read article.”",
-    },
-    {
-      id: "nov-b",
-      src: novB,
-      width: 600,
-      height: 1100,
-      title: "Banner 6 · Treasury × Climate",
-      caption: "Climate crisis, 6 factors transforming treasury infographic, remote work",
-      alt: "WSJ avalanche unit: “The climate crisis can’t be solved without banks. Find out why. Discover insights”, “Do you know the 6 factors transforming treasury management? View infographic”, brand frame “Treasury solutions built for the new normal. Learn more”, and “Remote work is here to stay. Is treasury prepared? Read article.”",
     },
     {
       id: "in-context",
