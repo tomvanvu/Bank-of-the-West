@@ -109,7 +109,7 @@ export const audienceGrid = {
     heading: "FY22 → FY23: campaigns regrouped to mirror lines of business",
     before: ["Evergreen", "TNow", "Live Events"],
     after: ["LOB CCB", "LOB SME", "Live Events (LOB SME)"],
-    note: "Rolling segments up by LOB lets reporting zoom out to the business and down to each segment, with cross-segment comparisons. If the Scott Anderson Economic Update continues, Live Events also include CCB audiences.",
+    note: "Rolling segments up by LOB lets reporting zoom out to the business and down to each segment, with cross-segment comparisons. After the final stage of the BMO acquisition, if the Scott Anderson Economic Update continues, Live Events will also include CCB audiences.",
   },
   source: "FY23 Q1 B2B audience grid and Backbone Media boosted-post plan; FY23 Q1–Q2 campaign structure.",
 };
