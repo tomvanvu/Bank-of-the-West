@@ -13,7 +13,11 @@ export function AudienceGrid() {
           {audienceGrid.title}
         </h2>
         <p className="aud-subtitle">{audienceGrid.subtitle}</p>
-        <p className="aud-copy">{audienceGrid.copy}</p>
+        {audienceGrid.copy.map((para) => (
+          <p key={para} className="aud-copy">
+            {para}
+          </p>
+        ))}
       </div>
 
       <div className="aud-grid" role="table" aria-label="Audience profiles across the ABM decision flow">

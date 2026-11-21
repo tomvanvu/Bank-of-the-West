@@ -12,7 +12,7 @@ import novB from "@/assets/ads/wsj-avalanche-nov-b.webp";
 
 export type DestinationId = "woe" | "mm" | "perspectives" | "treasury-now" | "brand-lp" | "tbd";
 
-export type AvalancheSlot = { label: string; destination: DestinationId };
+export type AvalancheSlot = { label: string; destination: DestinationId; next?: DestinationId };
 
 export type AvalancheTheme = {
   id: string;
@@ -87,10 +87,10 @@ export const avalanche = {
   destinations: [
     { id: "woe", label: "What on Earth page" },
     { id: "mm", label: "Means & Matter content hub" },
-    { id: "perspectives", label: "Perspectives" },
+    { id: "perspectives", label: "Perspectives hub" },
     { id: "treasury-now", label: "Treasury Now page" },
     { id: "brand-lp", label: "Brand landing page" },
-    { id: "tbd", label: "Brand ad in production" },
+    { id: "tbd", label: "Brand ad (Most Performance Driven)" },
   ] satisfies { id: DestinationId; label: string }[],
 
   slotHeadings: ["Brand frame", "Content tile 1", "Content tile 2", "Content tile 3"],
@@ -103,7 +103,7 @@ export const avalanche = {
       theme: "Sustainable finance",
       lob: "SME / CCB",
       banner: "Banner #1",
-      goLive: "Jun 2021",
+      goLive: "",
       creative: "positive-1",
       slots: [
         { label: "Cigarettes / Windmills", destination: "woe" },
@@ -119,7 +119,7 @@ export const avalanche = {
       theme: "Climate risk",
       lob: "SME / CCB",
       banner: "Banner #1 · alt back frame",
-      goLive: "Jun 2021",
+      goLive: "",
       creative: "positive-2",
       slots: [
         { label: "Cigarettes / Windmills", destination: "woe" },
@@ -153,7 +153,7 @@ export const avalanche = {
       banner: "Banner #3",
       goLive: "Oct 2021",
       slots: [
-        { label: "Brand ad", destination: "tbd" },
+        { label: "Brand ad", destination: "tbd", next: "brand-lp" },
         { label: "Podcast series", destination: "mm" },
         { label: "Bossy Cosmetics profile", destination: "mm" },
         { label: "Nandia / MLK Hospital", destination: "mm" },
@@ -199,9 +199,9 @@ export const avalanche = {
     heading: "Media story: the same designs on Forbes BrandVoice",
     stats: [
       { value: "~2.8M", label: "estimated impressions" },
-      { value: "Jan to Dec", label: "recommended annual flights" },
+      { value: "Jan to Dec", label: "monitored & performing annual flights" },
       { value: "100%", label: "share of voice on Bank of the West stories" },
-      { value: "$12.5K", label: "saved on a negotiated extra article" },
+      { value: "73%", label: "Return & Engaged MQA and linked MQBG Contacts" },
     ],
     ideas: [
       "Three key articles over six months (one per two-month flight) in one native destination on Forbes.com.",
@@ -320,5 +320,5 @@ export const avalanche = {
     },
   ] satisfies AvalancheCreative[],
 
-  source: "FY21 B2B Plan & Banner Needs, High Impact track (Forbes & WSJ); WSJ Digital Avalanche #1–#4 production files and reveal decks, Aug–Nov 2021.",
+  source: "FY21 B2B Plan & Banner Needs, High Impact track (Forbes & WSJ); WSJ Digital Avalanche #1–#4 production files and reveal decks, Jan–Dec 2021–2023.",
 };

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, Equal, Maximize2, Plus, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { avalanche, type DestinationId } from "@/data/wsj-avalanche";
+import { avalanche, type AvalancheSlot, type DestinationId } from "@/data/wsj-avalanche";
 import { cn } from "@/lib/utils";
 
 const destinationLabel = Object.fromEntries(avalanche.destinations.map((d) => [d.id, d.label])) as Record<
@@ -120,7 +120,7 @@ export function AvalancheProgram() {
                       <strong>{theme.name}</strong>
                       <small>{theme.theme}</small>
                       <small>
-                        {theme.lob} · {theme.banner} · {theme.goLive}
+                        {[theme.lob, theme.banner, theme.goLive].filter(Boolean).join(" · ")}
                       </small>
                       {theme.creative ? (
                         <button type="button" className="aval-theme-view" onClick={() => setOpenId(theme.creative!)}>
@@ -131,11 +131,14 @@ export function AvalancheProgram() {
                       )}
                     </span>
                   </div>
-                  {theme.slots.map((slot, i) => (
+                  {theme.slots.map((slot: AvalancheSlot, i: number) => (
                     <div key={i} className="aval-slot" data-dest={slot.destination} role="cell">
                       <span className="aval-slot-kind">{avalanche.slotHeadings[i]}</span>
                       <span>{slot.label}</span>
-                      <small>→ {destinationLabel[slot.destination]}</small>
+                      <small>
+                        → {destinationLabel[slot.destination]}
+                        {slot.next ? ` → ${destinationLabel[slot.next]}` : ""}
+                      </small>
                     </div>
                   ))}
                 </div>

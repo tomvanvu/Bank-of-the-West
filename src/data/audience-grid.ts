@@ -11,10 +11,12 @@ export type AudienceProfile = {
 
 export const audienceGrid = {
   eyebrow: "Audience strategy · FY22 → FY23",
-  title: "Top-Level Audience Profile Grid",
+  title: "Top-Level Audience Profile Grid | ABM Platforms",
   subtitle: "Two buyer profiles, one decision flow, converging on TreasuryNow.",
-  copy:
-    "Wealth reaches executives and the C-suite. Women in business and owner-operators reach the companies they run. ABM short-lists both, sequenced media builds affinity and trust, and the journey ends in solution confirmation of TreasuryNow and the wider product portfolio.",
+  copy: [
+    "Wealth reaches executives and the C-suite. Women in business and owner-operators reach the companies they run. Demandbase + multi-channel programmatic advertising platform + B2B data intelligence & intent data platforms.",
+    "ABM short-lists both, sequenced media builds affinity and trust, and the journey ends in solution confirmation of TreasuryNow and the wider product portfolio.",
+  ],
   stages: [
     { id: "shortlist", step: "01", label: "ABM short-list", note: "Who is in market" },
     { id: "sequence", step: "02", label: "Sequenced activations", note: "What they see, in order" },
@@ -30,7 +32,7 @@ export const audienceGrid = {
       who: "CEOs, CFOs, treasurers, boards and high-net-worth owners: the decision makers and champions.",
       cells: {
         shortlist: ["ABM Key Accounts", "ABM CCB", "ABM Technology", "ABM Food & Agri", "ABM Sustainability – CCB", "Retargeting"],
-        sequence: ["WSJ avalanche & ROS buyout", "Forbes BrandVoice", "LinkedIn sponsored + Economic Update Live", "Meta feed & stories"],
+        sequence: ["WSJ avalanche & ROS buyout", "Forbes BrandVoice", "LinkedIn sponsored + Economic Update Live", "Meta, Instagram, LinkedIn, StackAdapt/Bombora interest & intent signals, contextual psychographic profile behaviors, programmatic contextual display, targeted/interest ads, feeds & stories"],
         affinity: ["Augustin byline: the greening of banks", "CFO Journeys · Journey to Treasury", "Wealth & legacy planning"],
         confirm: ["TreasuryNow platform", "Treasury management", "Commercial banking", "Wealth management"],
       },
@@ -42,8 +44,8 @@ export const audienceGrid = {
       segment: "smb",
       who: "Women in business and owner-operators, segmented by revenue: the influencers who grow into decision makers.",
       cells: {
-        shortlist: ["ABM SME WIB & WE ($250K–$500K, $500K–$1M)", "ABM Sustainability – SME", "Retargeting"],
-        sequence: ["Meta feed & stories", "LinkedIn Live: Breaking Through", "Small Business Week", "Forbes Bold Women"],
+        shortlist: ["ABM SME WIB & WE", "ABM Sustainability – SME", "Retargeting"],
+        sequence: ["Meta, Instagram, LinkedIn, Bidtellect/Simpli.fi programmatic contextual display, targeted/interest ads, feeds & stories", "LinkedIn Live: Breaking Through", "Small Business Week", "Forbes Bold Women"],
         affinity: ["Bossy Cosmetics · Campfire Coffee · Village Vet", "Certified woman-owned business guide", "Working Women: 5 ideas"],
         confirm: ["Business checking", "Merchant Services", "TreasuryNow as they scale"],
       },
@@ -56,7 +58,7 @@ export const audienceGrid = {
       who: "Conservation-minded members who overlap CCB and SME buying groups.",
       cells: {
         shortlist: ["ABM Conservatory Alliance membership list", "CCB + SME audiences"],
-        sequence: ["Boosted sponsored posts", "National Park co-brand promotions"],
+        sequence: ["Boosted sponsored posts", "National Park co-brand promotions", "Meta, Instagram, X, LinkedIn"],
         affinity: ["Shared ESG purpose: protecting public lands"],
         confirm: ["Brand consideration across both LOBs"],
       },
