@@ -1,3 +1,4 @@
+import { MmHubs } from "@/components/case-study/mm-hubs";
 import { contentPillars } from "@/data/content-pillars";
 
 export function ContentPillars() {
@@ -72,6 +73,8 @@ export function ContentPillars() {
           </ul>
         </div>
       </figure>
+
+      <MmHubs />
     </section>
   );
 }

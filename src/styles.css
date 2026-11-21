@@ -2427,3 +2427,39 @@ html { scroll-behavior: smooth; }
 @media (max-width: 900px) { .aud-spot-creative { grid-template-columns: repeat(2, minmax(0, 1fr)); } .aud-spot-video { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .aud-spot-creative { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .aud-spot-video:hover img { transform: none; } }
+
+/* Means & Matters category hubs */
+.hubs { margin-top: 40px; }
+.hubs-label { color: var(--primary); font-size: 11px; letter-spacing: .14em; }
+.hubs-copy { color: var(--muted-foreground); font-size: 14.5px; line-height: 1.7; margin-bottom: 18px; }
+.hubs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.hubs-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.hubs-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 8px 24px rgb(0 0 0 / .3); }
+.hubs-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.hubs-media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #f4f6f3; }
+.hubs-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.hubs-card:hover .ads-zoom, .hubs-card:focus-visible .ads-zoom { opacity: 1; }
+.hubs-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; border-top: 1px solid var(--border); }
+.hubs-body small { color: var(--muted-foreground); font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.hubs-body strong { font-size: 15px; line-height: 1.35; }
+.hubs-feature { color: var(--muted-foreground); font-size: 12.5px; line-height: 1.5; }
+.hubs-pillar { margin-top: 6px; color: var(--primary); font-size: 12px; font-weight: 600; }
+.hubs-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 20px; text-align: center; }
+.hubs-scroll img { display: block; width: min(100%, 1100px); height: auto; margin-inline: auto; border-radius: 4px; }
+@media (max-width: 1100px) { .hubs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .hubs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .hubs-scroll { padding: 0 8px 12px; } }
+@media (prefers-reduced-motion: reduce) { .hubs-card:hover { transform: none; } }
