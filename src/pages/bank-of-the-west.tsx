@@ -29,7 +29,7 @@ export function BankOfTheWestPage() {
           {project.category} · {project.period}
         </div>
         <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-tight md:text-5xl">{project.title}</h1>
-        <p className="section-copy mt-6 max-w-2xl">{project.intro}</p>
+        <p className="section-copy mt-6">{project.intro}</p>
         <p className="mt-5 text-xs text-muted-foreground">
           {project.client} · {project.role}
         </p>

@@ -442,7 +442,6 @@ a:focus-visible,summary:focus-visible {
   line-height: 1.4;
 }
 .abx-role-premise {
-  max-width: 850px;
   margin-top: 14px;
   font-size: 14px;
   line-height: 1.8;
@@ -482,7 +481,6 @@ a:focus-visible,summary:focus-visible {
   font-weight: 700;
 }
 .abx-role-note {
-  max-width: 850px;
   margin-top: 12px;
   font-size: 11px;
   line-height: 1.7;
@@ -517,7 +515,6 @@ a:focus-visible,summary:focus-visible {
   height: 16px;
 }
 .abx-learning-cycle>p {
-  max-width: 850px;
   margin-top: 16px;
   font-size: 12px;
   line-height: 1.8;
@@ -717,7 +714,6 @@ a:focus-visible,summary:focus-visible {
   padding-block: 48px 40px;
 }
 .committee-intro {
-  max-width: 880px;
 }
 .committee-title {
   text-wrap: balance;
@@ -866,7 +862,6 @@ a:focus-visible,summary:focus-visible {
 .ads [data-segment="smb"] { --seg: var(--seg-smb); }
 .ads [data-segment="all"] { --seg: var(--primary); }
 .ads-intro {
-  max-width: 880px;
 }
 .ads-title {
   text-wrap: balance;
@@ -1269,7 +1264,7 @@ a:focus-visible,summary:focus-visible {
 .aval [data-dest="treasury-now"] { --dest: var(--dest-treasury-now); }
 .aval [data-dest="brand-lp"] { --dest: var(--dest-brand-lp); }
 .aval [data-dest="tbd"] { --dest: var(--dest-tbd); }
-.aval-intro { max-width: 880px; }
+
 .aval-title {
   text-wrap: balance;
   margin-top: 18px;
@@ -1677,7 +1672,7 @@ a:focus-visible,summary:focus-visible {
 .pillars [data-segment="upmarket"] { --seg: var(--seg-upmarket); }
 .pillars [data-segment="mid-market"] { --seg: var(--seg-mid-market); }
 .pillars [data-segment="smb"] { --seg: var(--seg-smb); }
-.pillars-intro { max-width: 880px; }
+
 .pillars-title {
   text-wrap: balance;
   margin-top: 18px;
@@ -1839,7 +1834,7 @@ a:focus-visible,summary:focus-visible {
   border-top: 1px solid var(--border);
   padding-block: 48px 40px;
 }
-.eco-intro { max-width: 900px; }
+
 .eco-title {
   text-wrap: balance;
   margin-top: 18px;
@@ -2019,7 +2014,7 @@ a:focus-visible,summary:focus-visible {
 .aud [data-profile="upmarket"] { --p: var(--p-upmarket); }
 .aud [data-profile="smb"] { --p: var(--p-smb); }
 .aud [data-profile="partner"] { --p: var(--p-partner); }
-.aud-intro { max-width: 900px; }
+
 .aud-title { margin-top: 18px; font-size: 32px; font-weight: 750; line-height: 1.25; }
 .aud-subtitle { margin-top: 8px; color: var(--primary); font-size: 18px; font-weight: 600; line-height: 1.45; }
 .aud-copy { color: var(--muted-foreground); margin-top: 14px; font-size: 15px; line-height: 1.9; }
@@ -2154,7 +2149,7 @@ a:focus-visible,summary:focus-visible {
   border: 2px solid var(--primary);
   border-radius: 50%;
 }
-.aud-core strong { font-size: 16px; line-height: 1.3; }
+.aud-core strong { color: var(--primary); font-size: 16px; line-height: 1.3; }
 .aud-core span { color: var(--muted-foreground); font-size: 12px; }
 .aud-outcome {
   display: flex;
@@ -2165,7 +2160,7 @@ a:focus-visible,summary:focus-visible {
   border: 1px solid #75dac4;
   border-radius: 8px;
 }
-.aud-outcome strong { font-size: 16px; line-height: 1.35; }
+.aud-outcome strong { color: var(--primary); font-size: 16px; line-height: 1.35; }
 .aud-outcome span { color: var(--muted-foreground); font-size: 13px; line-height: 1.6; }
 .aud-loop {
   display: flex;
@@ -2220,3 +2215,6 @@ a:focus-visible,summary:focus-visible {
   .aud-themes { grid-template-columns: 1fr; }
   .aud-converge { padding: 16px; }
 }
+
+/* Headlines stay at a readable measure; descriptions run the full width. */
+.committee-intro h2, .ads-title, .aval-title, .pillars-title, .eco-title, .aud-title { max-width: 960px; }
