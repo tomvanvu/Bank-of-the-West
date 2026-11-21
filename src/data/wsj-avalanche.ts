@@ -275,7 +275,7 @@ export const avalanche = {
       src: novB,
       width: 600,
       height: 1100,
-      title: "Treasury × Climate",
+      title: "Banner 5 · Treasury × Climate",
       caption: "Climate crisis, 6 factors transforming treasury infographic, remote work",
       alt: "WSJ avalanche unit: “The climate crisis can’t be solved without banks. Find out why. Discover insights”, “Do you know the 6 factors transforming treasury management? View infographic”, brand frame “Treasury solutions built for the new normal. Learn more”, and “Remote work is here to stay. Is treasury prepared? Read article.”",
     },
