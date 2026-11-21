@@ -119,7 +119,7 @@ export const avalanche = {
       name: "Positive Banking",
       theme: "Climate risk",
       lob: "SME / CCB",
-      banner: "Banner 1 · alt back frame",
+      banner: "Banner 2",
       goLive: "",
       creative: "positive-2",
       slots: [
@@ -135,7 +135,7 @@ export const avalanche = {
       name: "Treasury Solutions",
       theme: "Treasury management",
       lob: "CCB",
-      banner: "Banner 2",
+      banner: "Banner 3",
       goLive: "",
       creative: "treasury",
       slots: [
@@ -151,7 +151,7 @@ export const avalanche = {
       name: "Sustainable Business",
       theme: "Diverse, purpose-led owners",
       lob: "SME / CCB",
-      banner: "Banner 3",
+      banner: "Banner 4",
       goLive: "",
       creative: "sustainable-business",
       slots: [
@@ -167,7 +167,7 @@ export const avalanche = {
       name: "Sustainable Agriculture",
       theme: "Food & agri",
       lob: "SME / CCB",
-      banner: "Banner 4",
+      banner: "Banner 5",
       goLive: "",
       creative: "sustainable-ag",
       slots: [
@@ -182,7 +182,7 @@ export const avalanche = {
   specs: [
     { value: "300×600 + 300×250", label: "WSJ avalanche sizes, with two extra back frames" },
     { value: "6 weeks", label: "run period per theme" },
-    { value: "4 banner designs", label: "carrying 5 themes" },
+    { value: "5 banner designs", label: "one per theme" },
     { value: "4 sizes", label: "reused on Forbes BrandVoice: 970×250, 300×600, 300×250, 320×50" },
   ],
 
@@ -219,8 +219,8 @@ export const avalanche = {
     },
     schedule: [
       { month: "Jul", story: "Augustin byline: the greening of banks", creative: "What on Earth (cigarette / windmill)" },
-      { month: "Aug", story: "Treasury solutions content", creative: "Avalanche Banner 2 design" },
-      { month: "Sep", story: "Bossy Cosmetics: profile of a woman entrepreneur", creative: "Avalanche Banner 3 design" },
+      { month: "Aug", story: "Treasury solutions content", creative: "Avalanche Banner 3 design" },
+      { month: "Sep", story: "Bossy Cosmetics: profile of a woman entrepreneur", creative: "Avalanche Banner 4 design" },
     ],
   },
 
