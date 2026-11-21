@@ -42,7 +42,7 @@ export type AvalancheCreative = {
 };
 
 export const avalanche = {
-  eyebrow: "High-impact media · FY21",
+  eyebrow: "High-impact media · FY21 – FY23",
   title: "Custom avalanche units: five themes, one premium stack.",
   copy:
     "Always-on social kept the buying group warm. For high-visibility moments we bought WSJ custom avalanche units, a 300×600 stack that pairs a brand frame with three content tiles. Each tile sends readers to owned content, and the brand frame closes with “Connect with us.” We rotated five themes on six-week runs and reused the same designs as Forbes BrandVoice banners.",
