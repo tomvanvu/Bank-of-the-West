@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, RefreshCw } from "lucide-react";
+import { ArrowDown, ArrowRight, ExternalLink, Play, RefreshCw } from "lucide-react";
 
 import { audienceGrid } from "@/data/audience-grid";
 
@@ -67,6 +67,44 @@ export function AudienceGrid() {
               <h4>{part.heading}</h4>
               <p>{part.copy}</p>
             </div>
+          ))}
+        </div>
+        <p className="aud-label aud-spot-engine-label">{audienceGrid.partnerSpotlight.creativeLabel}</p>
+        <div className="aud-spot-creative">
+          <a
+            className="aud-spot-video"
+            href={audienceGrid.partnerSpotlight.video.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Watch on YouTube: ${audienceGrid.partnerSpotlight.video.title} (opens in a new tab)`}
+          >
+            <span className="aud-spot-media">
+              <img
+                src={audienceGrid.partnerSpotlight.video.src}
+                width={audienceGrid.partnerSpotlight.video.width}
+                height={audienceGrid.partnerSpotlight.video.height}
+                alt={audienceGrid.partnerSpotlight.video.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <strong>
+              {audienceGrid.partnerSpotlight.video.title} <ExternalLink aria-hidden />
+            </strong>
+            <span>
+              <Play aria-hidden /> Watch the video · {audienceGrid.partnerSpotlight.video.caption}
+            </span>
+          </a>
+          {audienceGrid.partnerSpotlight.ads.map((ad) => (
+            <figure key={ad.title} className="aud-spot-ad">
+              <span className="aud-spot-media">
+                <img src={ad.src} width={ad.width} height={ad.height} alt={ad.alt} loading="lazy" decoding="async" />
+              </span>
+              <figcaption>
+                <strong>{ad.title}</strong>
+                <span>{ad.caption}</span>
+              </figcaption>
+            </figure>
           ))}
         </div>
         <p className="aud-label aud-spot-engine-label">{audienceGrid.partnerSpotlight.engineLabel}</p>

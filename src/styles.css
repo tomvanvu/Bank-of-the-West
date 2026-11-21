@@ -2410,3 +2410,20 @@ html { scroll-behavior: smooth; }
 @media (max-width: 1100px) { .aud-spot-engine { grid-template-columns: repeat(2, minmax(0, 1fr)); } .aud-spot-engine li::after { display: none; } }
 @media (max-width: 900px) { .aud-spot-story { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .aud-spot { padding: 16px; } .aud-spot-engine { grid-template-columns: 1fr; } }
+.aud-spot-creative { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.aud-spot-video, .aud-spot-ad { display: flex; flex-direction: column; gap: 6px; margin: 0; color: var(--foreground); text-decoration: none; }
+.aud-spot-media { display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; background: var(--background); }
+.aud-spot-media img { display: block; width: 100%; height: auto; transition: transform .3s; }
+.aud-spot-video strong, .aud-spot-ad strong { margin-top: 4px; font-size: 14px; line-height: 1.4; }
+.aud-spot-video strong { display: inline-flex; align-items: center; gap: 6px; color: var(--p-partner); }
+.aud-spot-video strong svg { width: 14px; height: 14px; flex: none; }
+.aud-spot-video > span:last-child, .aud-spot-ad figcaption span { color: var(--muted-foreground); font-size: 12.5px; line-height: 1.5; }
+.aud-spot-video > span:last-child svg { display: inline; width: 12px; height: 12px; vertical-align: -1px; color: var(--p-partner); }
+.aud-spot-ad figcaption { display: flex; flex-direction: column; gap: 2px; }
+.aud-spot-video:hover .aud-spot-media { border-color: var(--p-partner); }
+.aud-spot-video:hover img { transform: scale(1.03); }
+.aud-spot-video:hover strong { text-decoration: underline; }
+.aud-spot-video:focus-visible { outline: 2px solid var(--p-partner); outline-offset: 3px; border-radius: 6px; }
+@media (max-width: 900px) { .aud-spot-creative { grid-template-columns: repeat(2, minmax(0, 1fr)); } .aud-spot-video { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .aud-spot-creative { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .aud-spot-video:hover img { transform: none; } }

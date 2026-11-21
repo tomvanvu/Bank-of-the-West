@@ -1,3 +1,7 @@
+import partnerCarbonTracker from "@/assets/ads/partner-carbon-tracker.webp";
+import partnerClimateAccount from "@/assets/ads/partner-climate-account.webp";
+import partnerKelpBillboard from "@/assets/ads/partner-kelp-sand-billboard.webp";
+
 export type GridStageId = "shortlist" | "sequence" | "affinity" | "confirm";
 
 export type AudienceProfile = {
@@ -98,6 +102,34 @@ export const audienceGrid = {
       {
         heading: "Results",
         copy: "Coverage landed in Surfline, Gearminded, NBC Bay Area and more, carrying the sustainable-finance message well beyond the bank’s own channels.",
+      },
+    ],
+    creativeLabel: "Sample partner creative",
+    video: {
+      src: partnerKelpBillboard,
+      width: 1200,
+      height: 697,
+      href: "https://youtu.be/W7_tP0tqN8Y",
+      title: "Investing in kelp forests before they disappear",
+      caption: "Bank of the West × Sustainable Surf: the disappearing sand-art billboard (video).",
+      alt: "Aerial view of a sand-art billboard on a beach: kelp fronds beside the Bank of the West and Sustainable Surf logos and the words “Investing in kelp forests before they disappear”, as waves wash over it.",
+    },
+    ads: [
+      {
+        src: partnerClimateAccount,
+        width: 900,
+        height: 897,
+        title: "The first bank account designed for climate action",
+        caption: "Social ad over a coastal landscape.",
+        alt: "Bank of the West ad: The first bank account designed for climate action, over a coastal bluff with purple wildflowers and the Pacific Ocean.",
+      },
+      {
+        src: partnerCarbonTracker,
+        width: 900,
+        height: 824,
+        title: "Track your carbon impact",
+        caption: "1% for the Planet account with a CO₂ footprint view of everyday spending.",
+        alt: "Bank of the West ad: Track your carbon impact, showing a phone app with a monthly CO₂ footprint chart and the carbon footprint of each transaction.",
       },
     ],
     engineLabel: "How the partner effort worked · paid media running alongside co-marketing",
