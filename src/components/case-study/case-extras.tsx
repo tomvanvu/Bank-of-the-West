@@ -122,7 +122,7 @@ const glossary: [string, string][] = [
   ["Native & programmatic display", "Ads bought through automated platforms and matched to page context, such as Bidtellect, StackAdapt and Simpli.fi."],
   ["Intent data", "Signals that an account is researching a topic, from sources such as Bombora and Demandbase."],
   ["Retargeting", "Re-engaging people or accounts that already visited Bank of the West content."],
-  ["Return & engaged", "Visitors who came back and spent meaningful time with the content."],
+  ["Return & engaged", "Visitors who came back and spent meaningful time with the content activations, across more than six occurrences."],
 ];
 
 export function Glossary() {
