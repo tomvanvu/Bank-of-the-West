@@ -79,7 +79,7 @@ export const audienceGrid = {
         },
         {
           title: "How we spend",
-          message: "Grow wealth with purpose.",
+          message: "Grow wealth with matched values & purpose.",
           detail: "Wealth planning for owners and executives, and business checking that matches their values.",
           audience: "Owners & C-suite · Wealth + SME",
         },
