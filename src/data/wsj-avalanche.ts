@@ -8,6 +8,7 @@ import seqSustainability from "@/assets/ads/wsj-avalanche-seq-sustainability.web
 import seqPlanting from "@/assets/ads/wsj-avalanche-seq-planting.webp";
 import seqTreasury from "@/assets/ads/wsj-avalanche-seq-treasury.webp";
 import originalSequence from "@/assets/ads/wsj-avalanche-original-sequence.webp";
+import sustainableBusiness from "@/assets/ads/wsj-avalanche-sustainable-business.webp";
 import novB from "@/assets/ads/wsj-avalanche-nov-b.webp";
 
 export type DestinationId = "woe" | "mm" | "perspectives" | "treasury-now" | "brand-lp" | "tbd";
@@ -102,7 +103,7 @@ export const avalanche = {
       name: "Positive Banking",
       theme: "Sustainable finance",
       lob: "SME / CCB",
-      banner: "Banner #1",
+      banner: "Banner 1",
       goLive: "",
       creative: "positive-1",
       slots: [
@@ -118,7 +119,7 @@ export const avalanche = {
       name: "Positive Banking",
       theme: "Climate risk",
       lob: "SME / CCB",
-      banner: "Banner #1 · alt back frame",
+      banner: "Banner 1 · alt back frame",
       goLive: "",
       creative: "positive-2",
       slots: [
@@ -134,8 +135,8 @@ export const avalanche = {
       name: "Treasury Solutions",
       theme: "Treasury management",
       lob: "CCB",
-      banner: "Banner #2 · repurposed",
-      goLive: "Sep 2021",
+      banner: "Banner 2",
+      goLive: "",
       creative: "treasury",
       slots: [
         { label: "Treasury solutions built for the new normal", destination: "treasury-now" },
@@ -150,8 +151,9 @@ export const avalanche = {
       name: "Sustainable Business",
       theme: "Diverse, purpose-led owners",
       lob: "SME / CCB",
-      banner: "Banner #3",
-      goLive: "Oct 2021",
+      banner: "Banner 3",
+      goLive: "",
+      creative: "sustainable-business",
       slots: [
         { label: "Brand ad", destination: "tbd", next: "brand-lp" },
         { label: "Podcast series", destination: "mm" },
@@ -165,8 +167,8 @@ export const avalanche = {
       name: "Sustainable Agriculture",
       theme: "Food & agri",
       lob: "SME / CCB",
-      banner: "Banner #3 · WSJ Avalanche #3",
-      goLive: "Oct 2021",
+      banner: "Banner 4",
+      goLive: "",
       creative: "sustainable-ag",
       slots: [
         { label: "Sustainability is our business / Planting the seeds for sustainable agriculture", destination: "brand-lp" },
@@ -180,7 +182,7 @@ export const avalanche = {
   specs: [
     { value: "300×600 + 300×250", label: "WSJ avalanche sizes, with two extra back frames" },
     { value: "6 weeks", label: "run period per theme" },
-    { value: "3 banner designs", label: "carrying 5 themes" },
+    { value: "4 banner designs", label: "carrying 5 themes" },
     { value: "4 sizes", label: "reused on Forbes BrandVoice: 970×250, 300×600, 300×250, 320×50" },
   ],
 
@@ -217,8 +219,8 @@ export const avalanche = {
     },
     schedule: [
       { month: "Jul", story: "Augustin byline: the greening of banks", creative: "What on Earth (cigarette / windmill)" },
-      { month: "Aug", story: "Treasury solutions content", creative: "Avalanche banner #2 design" },
-      { month: "Sep", story: "Bossy Cosmetics: profile of a woman entrepreneur", creative: "Avalanche banner #3 design" },
+      { month: "Aug", story: "Treasury solutions content", creative: "Avalanche Banner 2 design" },
+      { month: "Sep", story: "Bossy Cosmetics: profile of a woman entrepreneur", creative: "Avalanche Banner 3 design" },
     ],
   },
 
@@ -228,7 +230,7 @@ export const avalanche = {
       src: positive1,
       width: 600,
       height: 1100,
-      title: "Positive Banking 1",
+      title: "Banner 1 · Positive Banking",
       caption: "What on Earth video, B Corps, Playing with Paint",
       alt: "WSJ avalanche unit: “What on Earth is your company’s bank financing? Watch the video”, “Four reasons B Corps are the business model of the moment. Read the article”, Bank of the West brand frame “Learn about what we do and don’t finance. Connect with us”, and “Playing with paint to save the planet. Read the article.”",
     },
@@ -237,7 +239,7 @@ export const avalanche = {
       src: positive2,
       width: 600,
       height: 1100,
-      title: "Positive Banking 2",
+      title: "Banner 1 · Positive Banking, alt back frame",
       caption: "What on Earth video, Augustin byline, climate infographic",
       alt: "WSJ avalanche unit: “What on Earth is your company’s bank financing? Watch the video”, “We can’t solve the climate crisis without banks. Read the article”, brand frame “Learn about what we do and don’t finance”, and “How climate change is costing your company. See infographic.”",
     },
@@ -246,16 +248,25 @@ export const avalanche = {
       src: treasury,
       width: 600,
       height: 1100,
-      title: "Treasury Solutions",
+      title: "Banner 2 · Treasury Solutions",
       caption: "Insights, remote-work article, treasury trends quiz",
       alt: "WSJ avalanche unit: “Treasury consolidation. Treasury on demand. Find the right path for you. Discover insights”, “Remote work is here to stay. Is treasury prepared? Read article”, brand frame “Treasury solutions built for the new normal. Connect with us”, and “Are you navigating emerging treasury trends? Take the quiz.”",
+    },
+    {
+      id: "sustainable-business",
+      src: sustainableBusiness,
+      width: 600,
+      height: 1100,
+      title: "Banner 3 · Sustainable Business",
+      caption: "Climate crisis, remote work, 6 factors transforming treasury",
+      alt: "WSJ avalanche unit: “The climate crisis can’t be solved without banks. Find out why. Discover insights”, “Remote work is here to stay. Is treasury prepared? Read article”, brand frame “Treasury solutions built for the new normal. Learn more”, and “Do you know the 6 factors transforming treasury management? Read article.”",
     },
     {
       id: "sustainable-ag",
       src: sustainableAg,
       width: 600,
       height: 1100,
-      title: "Sustainable Agriculture",
+      title: "Banner 4 · Sustainable Agriculture",
       caption: "Regenerative agriculture, the business of food, rethinking the salad model",
       alt: "WSJ avalanche unit: “Regenerative agriculture: soil advocacy comes of age. Read article”, “6 ways sustainability is reshaping the business of food. Read article”, brand frame “Sustainability is our business. Learn more”, and “A techie rethinks the salad model. Read article.”",
     },
@@ -265,7 +276,7 @@ export const avalanche = {
       width: 600,
       height: 1100,
       title: "Treasury × Climate",
-      caption: "November 2021: climate crisis, 6 factors transforming treasury infographic, remote work",
+      caption: "Climate crisis, 6 factors transforming treasury infographic, remote work",
       alt: "WSJ avalanche unit: “The climate crisis can’t be solved without banks. Find out why. Discover insights”, “Do you know the 6 factors transforming treasury management? View infographic”, brand frame “Treasury solutions built for the new normal. Learn more”, and “Remote work is here to stay. Is treasury prepared? Read article.”",
     },
     {
