@@ -68,8 +68,10 @@ export function AudienceGrid() {
               <ul className="aud-themes">
                 {convergence.themes.items.map((item) => (
                   <li key={item.title}>
-                    <strong>{item.title}</strong>
+                    <small>{item.title}</small>
+                    <strong>{item.message}</strong>
                     <span>{item.detail}</span>
+                    <em>{item.audience}</em>
                   </li>
                 ))}
               </ul>

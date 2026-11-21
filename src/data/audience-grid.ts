@@ -69,15 +69,35 @@ export const audienceGrid = {
       items: ["Founder & customer stories", "Live events & webinars", "Executive bylines"],
     },
     themes: {
-      label: "Sustainability pillars",
+      label: "Sustainability pillars · ABM/ABX message framework",
       items: [
-        { title: "What we eat", detail: "Food & agri, regenerative farming" },
-        { title: "How we spend", detail: "Wealth, business checking" },
-        { title: "Where we spend", detail: "Women-owned & local businesses" },
-        { title: "How money moves", detail: "Treasury, cross-border, TreasuryNow" },
+        {
+          title: "What we eat",
+          message: "Finance the future of food.",
+          detail: "Capital and insight for food & agri leaders building regenerative, resilient supply chains.",
+          audience: "ABM Food & Agri · CCB",
+        },
+        {
+          title: "How we spend",
+          message: "Grow wealth with purpose.",
+          detail: "Wealth planning for owners and executives, and business checking that matches their values.",
+          audience: "Owners & C-suite · Wealth + SME",
+        },
+        {
+          title: "Where we spend",
+          message: "Back the businesses that build communities.",
+          detail: "Banking, Merchant Services and visibility for women-owned and local businesses.",
+          audience: "ABM SME WIB & WE",
+        },
+        {
+          title: "How money moves",
+          message: "Move money with control and confidence.",
+          detail: "TreasuryNow, cash management and cross-border payments for CFOs and treasurers.",
+          audience: "ABM Key Accounts · CCB",
+        },
       ],
     },
-    core: { label: "Brand affinity × trust", detail: "One brand and solution play" },
+    core: { label: "Brand Affinity × Trust", detail: "One brand and One Client / One Desk solution play" },
     outcome: {
       label: "TreasuryNow + financial product portfolio",
       detail:

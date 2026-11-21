@@ -2136,8 +2136,11 @@ a:focus-visible,summary:focus-visible {
   border: 1px solid color-mix(in oklab, #75dac4 30%, var(--border));
   border-radius: 6px;
 }
-.aud-themes strong { font-size: 13.5px; }
-.aud-themes span { color: var(--muted-foreground); font-size: 12px; line-height: 1.4; }
+.aud-themes li { gap: 4px; }
+.aud-themes small { color: #75dac4; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.aud-themes strong { font-size: 14px; line-height: 1.35; }
+.aud-themes span { color: var(--muted-foreground); font-size: 12px; line-height: 1.45; }
+.aud-themes em { margin-top: 2px; color: var(--foreground); font-size: 11px; font-style: normal; font-weight: 600; opacity: .8; }
 .aud-flow-arrow { color: var(--primary); width: 26px; height: 26px; }
 .aud-core {
   display: grid;
