@@ -1353,7 +1353,7 @@ a:focus-visible,summary:focus-visible {
   border: 2px solid var(--primary);
   background: color-mix(in oklab, var(--primary) 10%, var(--card));
 }
-.aval-blend h4 { font-size: 16px; font-weight: 700; }
+.aval-blend h4 { color: var(--primary); font-size: 16px; font-weight: 700; }
 .aval-blend p { color: var(--muted-foreground); font-size: 13px; line-height: 1.6; margin-top: 6px; }
 .aval-blend-op {
   position: absolute;
