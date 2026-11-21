@@ -83,7 +83,7 @@ export const audienceGrid = {
     },
   ] satisfies AudienceProfile[],
   partnerSpotlight: {
-    label: "Earned & organic · co-marketing spotlight",
+    label: "Paid, earned & organic · co-marketing spotlight",
     title: "Elevating cultural awareness of sustainable finance.",
     partners: "Backbone Media · The Conservatory Alliance · Sustainable Surf",
     story: [
@@ -97,14 +97,18 @@ export const audienceGrid = {
       },
       {
         heading: "Results",
-        copy: "Coverage landed in Surfline, Gearminded, NBC Bay Area and more, carrying the sustainable-finance message to audiences paid media rarely reaches.",
+        copy: "Coverage landed in Surfline, Gearminded, NBC Bay Area and more, carrying the sustainable-finance message well beyond the bank’s own channels.",
       },
     ],
+    engineLabel: "How the partner effort worked · paid media running alongside co-marketing",
     engine: [
-      { step: "Affiliate", detail: "Conservatory Alliance member list and National Park co-brand promotions, boosted on social." },
-      { step: "Activation", detail: "The disappearing sand-art billboard for kelp-forest restoration." },
+      { step: "Climate & sustainability themes", detail: "Kelp-forest restoration, protecting public lands and fossil-fuel divestment set the shared story." },
+      { step: "Bank of the West × affiliate", detail: "Co-branded with Backbone Media, The Conservatory Alliance and Sustainable Surf, including National Park promotions and the member list." },
+      { step: "Activation", detail: "The disappearing sand-art billboard: the world’s first, built to leave no trace." },
       { step: "Ambassadors", detail: "A turnkey, social-ready share kit for surfers, athletes, sustainability leaders, NGOs and brands." },
-      { step: "Earned", detail: "Focused media outreach timed with the installation and the ambassador shares." },
+      { step: "Organic posts boosted for prominence", detail: "The best partner and ambassador posts got paid boosts on Meta, Instagram, X and LinkedIn to extend their reach." },
+      { step: "Paid & earned", detail: "Paid media ran alongside focused earned outreach, landing coverage in Surfline, Gearminded and NBC Bay Area." },
+      { step: "Bank of the West & partner landing pages", detail: "Every touchpoint led to co-branded and Bank of the West sustainability pages." },
       { step: "Retarget", detail: "Engaged visitors fed back into ABM sustainability lists for CCB and SME." },
     ],
   },

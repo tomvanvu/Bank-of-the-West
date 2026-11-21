@@ -69,7 +69,8 @@ export function AudienceGrid() {
             </div>
           ))}
         </div>
-        <ol className="aud-spot-engine" aria-label="How the partner engine worked">
+        <p className="aud-label aud-spot-engine-label">{audienceGrid.partnerSpotlight.engineLabel}</p>
+        <ol className="aud-spot-engine" aria-label="How the partner effort worked">
           {audienceGrid.partnerSpotlight.engine.map((e, i) => (
             <li key={e.step}>
               <span className="aud-spot-num">{i + 1}</span>
