@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { wsjEcosystem, type EcoCategoryId } from "@/data/wsj-ecosystem";
@@ -69,6 +69,7 @@ export function WsjEcosystem() {
         <p className="eco-copy">{wsjEcosystem.copy}</p>
       </div>
 
+      <p className="eco-hint">Select a touchpoint to filter the snapshots below.</p>
       <ol className="eco-flow" aria-label="Ecosystem touchpoints">
         {wsjEcosystem.categories.map((cat, index) => {
           const count = wsjEcosystem.samples.filter((s) => s.category === cat.id).length;
@@ -92,6 +93,17 @@ export function WsjEcosystem() {
                 <strong>{cat.label}</strong>
                 <span className="eco-card-copy">{cat.copy}</span>
                 <span className="eco-specs">{cat.specs}</span>
+                <span className="eco-cta" aria-hidden>
+                  {active ? (
+                    <>
+                      <Check /> Showing {count} · Show all
+                    </>
+                  ) : (
+                    <>
+                      View {count} samples <ChevronRight />
+                    </>
+                  )}
+                </span>
               </button>
             </li>
           );

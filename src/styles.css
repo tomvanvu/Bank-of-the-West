@@ -1876,11 +1876,41 @@ a:focus-visible,summary:focus-visible {
   border-top: 3px solid var(--primary);
   border-radius: 8px;
   cursor: pointer;
-  transition: opacity .2s, border-color .2s, background .2s;
+  transition: opacity .2s, border-color .2s, background .2s, transform .2s, box-shadow .2s;
 }
-.eco-card:hover { border-color: color-mix(in oklab, var(--primary) 60%, var(--border)); }
+.eco-card:hover {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 6%, var(--card));
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgb(0 0 0 / .35), 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent);
+}
+.eco-card:active { transform: translateY(-1px); }
+.eco-card[data-dimmed=true]:hover { opacity: 1; }
+.eco-hint { margin-top: 28px; color: var(--muted-foreground); font-size: 13px; }
+.eco-hint + .eco-flow { margin-top: 12px; }
+.eco-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 9px 12px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid color-mix(in oklab, var(--primary) 55%, var(--border));
+  border-radius: 6px;
+  transition: background .2s, color .2s;
+}
+.eco-cta svg { width: 16px; height: 16px; transition: transform .2s; }
+.eco-card:hover .eco-cta { color: var(--primary-foreground); background: var(--primary); }
+.eco-card:hover .eco-cta svg { transform: translateX(3px); }
+.eco-card[aria-pressed=true] .eco-cta { color: var(--primary-foreground); background: var(--primary); }
+.is-destination .eco-cta { color: #75dac4; border-color: color-mix(in oklab, #75dac4 55%, var(--border)); }
+.is-destination .eco-card:hover .eco-cta, .is-destination .eco-card[aria-pressed=true] .eco-cta { color: #10231f; background: #75dac4; }
+@media (prefers-reduced-motion: reduce) { .eco-card, .eco-card:hover { transform: none; } }
 .eco-card[aria-pressed=true] { background: color-mix(in oklab, var(--primary) 9%, var(--card)); border-color: var(--primary); }
-.eco-card[data-dimmed=true] { opacity: .55; }
+.eco-card[data-dimmed=true] { opacity: .72; }
 .eco-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .is-destination .eco-card {
   border-top-color: #75dac4;
