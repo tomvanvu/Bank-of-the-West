@@ -8,6 +8,14 @@ import entrepreneurshipThumb from "@/assets/ads/mm-hub-entrepreneurship-thumb.we
 import entrepreneurshipFull from "@/assets/ads/mm-hub-entrepreneurship.webp";
 import sustainableLivingThumb from "@/assets/ads/mm-hub-sustainable-living-thumb.webp";
 import sustainableLivingFull from "@/assets/ads/mm-hub-sustainable-living.webp";
+import investmentThumb from "@/assets/ads/mm-hub-investment-thumb.webp";
+import investmentFull from "@/assets/ads/mm-hub-investment.webp";
+import industriesThumb from "@/assets/ads/mm-hub-industries-thumb.webp";
+import industriesFull from "@/assets/ads/mm-hub-industries.webp";
+import sustBizThumb from "@/assets/ads/mm-hub-sustainable-business-thumb.webp";
+import sustBizFull from "@/assets/ads/mm-hub-sustainable-business.webp";
+import wibThumb from "@/assets/ads/mm-hub-women-in-business-thumb.webp";
+import wibFull from "@/assets/ads/mm-hub-women-in-business.webp";
 
 export type MmHub = {
   id: string;
@@ -22,7 +30,7 @@ export type MmHub = {
   alt: string;
 };
 
-/** Means & Matters category hubs, in the order given; more are added as snapshots arrive. */
+/** Means & Matters category hubs. */
 export const mmHubs = {
   label: "Where the pillars live · Means & Matters category hubs",
   copy:
@@ -41,6 +49,30 @@ export const mmHubs = {
       alt: "Means & Matters CFOs and Treasurers hub page with a featured article on how the tech industry can shape ESG 2.0 and a grid of treasury, payments and fraud articles.",
     },
     {
+      id: "investment",
+      name: "Investment",
+      section: "Financial Perspectives",
+      pillar: "Wealth for owners & executives",
+      feature: "Your financial planning guide: 5 simple steps to secure your future",
+      thumb: investmentThumb,
+      full: investmentFull,
+      fullWidth: 1122,
+      fullHeight: 1958,
+      alt: "Means & Matters Investment hub with a financial planning guide and articles on legacy planning, impact investing, ESG terms and philanthropic disaster relief.",
+    },
+    {
+      id: "industries",
+      name: "Industries",
+      section: "Financial Perspectives",
+      pillar: "Industry growth insight",
+      feature: "Infographic: how millennials are shaping the wine business",
+      thumb: industriesThumb,
+      full: industriesFull,
+      fullWidth: 1302,
+      fullHeight: 1951,
+      alt: "Means & Matters Industries hub featuring a wine-business infographic, with articles on agribusiness, dairy and energy, commercial real estate, urban mobility, solar and the CHIPS Act.",
+    },
+    {
       id: "financial-perspectives",
       name: "Financial Perspectives",
       section: "Top-level category",
@@ -51,6 +83,18 @@ export const mmHubs = {
       fullWidth: 706,
       fullHeight: 1974,
       alt: "Means & Matters Financial Perspectives hub with sections for food & agribusiness, tech & innovation, real-time payments, the changing role of the treasurer and impact investing.",
+    },
+    {
+      id: "sustainable-business",
+      name: "Sustainable Business",
+      section: "Top-level category",
+      pillar: "Positive Banking",
+      feature: "The 7 questions every purpose-driven company should ask their bank",
+      thumb: sustBizThumb,
+      full: sustBizFull,
+      fullWidth: 793,
+      fullHeight: 1970,
+      alt: "Means & Matters Sustainable Business hub with sections for climate risk, women in business, leading with purpose and podcasts.",
     },
     {
       id: "taking-action",
@@ -75,6 +119,18 @@ export const mmHubs = {
       fullWidth: 1400,
       fullHeight: 1841,
       alt: "Means & Matters Entrepreneurship hub with a podcast feature and articles on financing for women entrepreneurs, mission-driven marketing and growth strategies.",
+    },
+    {
+      id: "women-in-business",
+      name: "Women in Business",
+      section: "Financial Perspectives",
+      pillar: "Women & diverse business owners",
+      feature: "An entrepreneur’s journey from law school to global manufacturing",
+      thumb: wibThumb,
+      full: wibFull,
+      fullWidth: 848,
+      fullHeight: 1968,
+      alt: "Means & Matters Women in Business hub with founder stories, podcasts, events and guides to capital and cash flow for women entrepreneurs.",
     },
     {
       id: "sustainable-living",
