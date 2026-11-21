@@ -173,7 +173,7 @@ export function AdShowcase() {
               </p>
               <h3>{ad.headline}</h3>
               <p className="ads-campaign">
-                {ad.campaign} · {ad.flight}
+                {[ad.campaign, ad.flight].filter(Boolean).join(" · ")}
               </p>
               {ad.insight ? <p className="ads-insight">{ad.insight}</p> : null}
             </div>
@@ -232,7 +232,7 @@ export function AdShowcase() {
             <div className="ads-viewer-caption">
               <h3 id="ads-dialog-title">{openAd.headline}</h3>
               <p>
-                {openAd.platform} · {openAd.format} · {openAd.campaign} · {openAd.flight}
+                {[openAd.platform, openAd.format, openAd.campaign, openAd.flight].filter(Boolean).join(" · ")}
               </p>
               {openAd.insight ? <p className="ads-insight">{openAd.insight}</p> : null}
             </div>
