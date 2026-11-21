@@ -99,7 +99,7 @@ export const audienceGrid = {
         },
       ],
     },
-    core: { label: "Brand Affinity × Trust", detail: "One brand and One Client / One Desk solution play" },
+    core: { label: "Brand Affinity × Trust", detail: "One brand and One Client & One Desk solution play" },
     outcome: {
       label: "TreasuryNow + financial product portfolio",
       detail:

@@ -43,7 +43,7 @@ export function BuyingCommittee() {
           won by a committee, not a single buyer. The program mapped the buying group, tracked each stakeholder’s
           signals, and engaged decision makers, influencers, and champions across the journey to closed-won. Buying stages
           ran on different clocks by segment: SMBs buy fast, mid-market buyers need flexibility and automation, and
-          enterprises run long, multi-stakeholder cycles.
+          upmarket enterprises run long, multi-stakeholder cycles.
         </p>
       </div>
 

@@ -73,7 +73,7 @@ export const buyingCommittee = {
   committeeSizes: [
     { segment: "SMB", size: "2 – 4 people" },
     { segment: "Mid-market", size: "4 – 8 people" },
-    { segment: "Enterprise", size: "~13 internal + external" },
+    { segment: "Upmarket", size: "~13 internal + external" },
   ],
   stages: [
     { id: "engagement", label: "Engagement" },
@@ -99,7 +99,7 @@ export const buyingCommittee = {
       lines: ["Require automation and", "reliable support."],
     },
     {
-      segment: "Enterprise",
+      segment: "Upmarket",
       committee: "~13 internal + external",
       cycle: "6 – 18+ months",
       months: [2.5, 4, 5.5],

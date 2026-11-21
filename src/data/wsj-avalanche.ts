@@ -87,9 +87,9 @@ export const avalanche = {
 
   destinations: [
     { id: "woe", label: "What on Earth page" },
-    { id: "mm", label: "Means & Matter content hub" },
+    { id: "mm", label: "Means & Matters content hub" },
     { id: "perspectives", label: "Perspectives hub" },
-    { id: "treasury-now", label: "Treasury Now page" },
+    { id: "treasury-now", label: "TreasuryNow page" },
     { id: "brand-lp", label: "Brand landing page" },
     { id: "tbd", label: "Brand ad (Most Performance Driven)" },
   ] satisfies { id: DestinationId; label: string }[],

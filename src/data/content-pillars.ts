@@ -36,7 +36,7 @@ export const contentPillars = {
         "Four reasons B Corps are the business model of the moment",
         "Playing with paint to save the planet",
       ],
-      hubs: "What on Earth page · Means & Matter · Perspectives",
+      hubs: "What on Earth page · Means & Matters · Perspectives",
       channels: "WSJ avalanche · Forbes BrandVoice · social",
     },
     {
@@ -71,7 +71,7 @@ export const contentPillars = {
         "6 ways sustainability is reshaping the business of food",
         "A techie rethinks the salad model",
       ],
-      hubs: "Means & Matter · Perspectives",
+      hubs: "Means & Matters · Perspectives",
       channels: "WSJ avalanche · Meta · Instagram · LinkedIn (ABM verticals: technology, food & agri)",
     },
     {
@@ -89,7 +89,7 @@ export const contentPillars = {
         "Nandia / MLK Hospital",
         "Mission-driven marketing that pops (A/B)",
       ],
-      hubs: "Means & Matter · Forbes BrandVoice channel",
+      hubs: "Means & Matters · Forbes BrandVoice channel",
       channels: "Forbes BrandVoice · Meta · Instagram · WSJ avalanche",
     },
     {
